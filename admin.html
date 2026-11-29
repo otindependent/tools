@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة العملاء · منصة مستقل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0B7575;--light:#9CCBCB;--yel:#F2C14E;--yelsoft:#FDF3D6;--bg:#F4F8F8;--surface:#fff;--ink:#1F2D2D;--muted:#5d7676;--line:#D3E5E5;--tint:#EAF4F4;--ok:#1E8E5A;--okbg:#E3F4EA;--bad:#C0392B;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A1A;--surface:#152424;--ink:#E6F0F0;--muted:#9FB8B8;--line:#2A4242;--tint:#1B3030;--yelsoft:#3A3220;--okbg:#173A2A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A1A;--surface:#152424;--ink:#E6F0F0;--muted:#9FB8B8;--line:#2A4242;--tint:#1B3030;--yelsoft:#3A3220;--okbg:#173A2A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Almarai,Tahoma,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--teal)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--teal);color:#fff;padding:12px 16px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:10px}
+header .sp{flex:1}
+main{max-width:760px;margin:0 auto;padding:16px 14px 50px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px;color:var(--teal)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:var(--light)}}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,textarea{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+textarea{min-height:150px}
+button{font-family:inherit;font-size:15px;font-weight:800;border:0;border-radius:10px;padding:10px 16px;background:var(--teal);color:#fff;cursor:pointer}
+button.g{background:var(--tint);color:var(--ink)}button.y{background:var(--yel);color:#1F2D2D}
+button:disabled{opacity:.6}
+.hb{background:rgba(255,255,255,.15);font-size:13px;padding:6px 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.muted{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.off{text-decoration:line-through;color:var(--muted)}
+.cust{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ch b{direction:ltr;unicode-bidi:isolate}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;background:var(--yelsoft);border:1px solid var(--yel)}
+.out{background:var(--okbg);border-radius:12px;padding:12px;margin-top:12px}
+.pw{font-size:22px;font-weight:800;letter-spacing:2px;direction:ltr;text-align:center;font-family:ui-monospace,Menlo,monospace;margin:6px 0}
+.msg{font-weight:700;margin-top:8px;min-height:1.4em}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>لوحة العملاء · منصة مستقل<span class="sp"></span><button class="hb" id="out" hidden>خروج</button></header>
+<main id="m"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const sb = supabase.createClient(window.CONFIG.SUPABASE_URL, window.CONFIG.SUPABASE_ANON_KEY);
+const m = document.getElementById("m");
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SITE = new URL("./", location.href).href;
+let S = {products: [], customers: [], purchases: []}, filter = "";
+
+async function call(body) {
+  const { data, error } = await sb.functions.invoke("admin", { body });
+  if (error) {
+    let msg = error.message;
+    try { const j = await error.context.json(); if (j && j.error) msg = j.error; } catch (e) {}
+    throw new Error(msg);
+  }
+  return data;
+}
+function welcome(email, pw) {
+  return `هلا فيك 🤍 شكرًا لشرائك من منصة مستقل.\n\nرابط منتجاتك:\n${SITE}\n\nالإيميل: ${email}\nكلمة المرور: ${pw}\n\nتقدر تغيّر كلمة المرور من داخل الأداة (حسابي).\nالحساب شخصي، ويُمنع مشاركته أو نشر محتواه.\n\nنحو أخصائي مستقل.`;
+}
+async function copyText(t, btn) {
+  try { await navigator.clipboard.writeText(t); btn.textContent = "تم النسخ ✓"; }
+  catch (e) { btn.textContent = "حدّد النص وانسخه"; }
+}
+function showPassword(box, email, pw) {
+  box.hidden = false;
+  box.innerHTML = `<div class="muted">كلمة المرور الجديدة لـ <b dir="ltr">${esc(email)}</b>:</div><div class="pw">${esc(pw)}</div>
+    <label>رسالة جاهزة ترسلها للعميل</label><textarea readonly>${esc(welcome(email, pw))}</textarea>
+    <div class="actions"><button class="y" data-cp>نسخ الرسالة</button></div>
+    <p class="muted">كلمة المرور ما تُحفظ في أي مكان. انسخها الحين.</p>`;
+  box.querySelector("[data-cp]").onclick = e => copyText(welcome(email, pw), e.target);
+}
+
+function login(msg) {
+  $("out").hidden = true;
+  m.innerHTML = `<div class="card"><h2>دخول المالك</h2>${msg ? `<p class="msg bad">${esc(msg)}</p>` : ""}
+    <label>الإيميل</label><input id="em" type="email" dir="ltr" autocomplete="username">
+    <label>كلمة المرور</label><input id="pw" type="password" dir="ltr" autocomplete="current-password">
+    <div class="actions"><button id="li">دخول</button></div><p class="msg" id="lm"></p></div>`;
+  $("li").onclick = async () => {
+    $("lm").textContent = "جاري الدخول...";
+    const { error } = await sb.auth.signInWithPassword({ email: $("em").value.trim().toLowerCase(), password: $("pw").value });
+    if (error) { $("lm").textContent = "الإيميل أو كلمة المرور غير صحيحة."; return; }
+    panel();
+  };
+}
+
+async function load() {
+  try { S = await call({ action: "list" }); return true; }
+  catch (e) {
+    if (/forbidden/.test(e.message)) { await sb.auth.signOut(); login("هذا الحساب مو حساب المالك."); }
+    else m.innerHTML = `<div class="card"><p class="msg bad">تعذر التحميل: ${esc(e.message)}</p><p class="muted">تأكد إن دالة admin منشورة وفيها السر ADMIN_EMAIL.</p></div>`;
+    return false;
+  }
+}
+
+async function panel() {
+  $("out").hidden = false;
+  m.innerHTML = `<div class="card"><p class="muted">جاري التحميل...</p></div>`;
+  if (!(await load())) return;
+  render();
+}
+
+function render() {
+  const P = S.products, pname = c => (P.find(p => p.code === c) || {}).name || c;
+  const byEmail = {};
+  S.purchases.forEach(x => { (byEmail[x.email] = byEmail[x.email] || []).push(x); });
+  const custs = S.customers.filter(c => !filter || c.email.includes(filter));
+  const need = S.customers.filter(c => !c.password_set).length;
+  m.innerHTML = `
+  <div class="card">
+    <h2>عميل جديد</h2>
+    <label>إيميل العميل</label><input id="ne" type="email" dir="ltr" autocomplete="off" placeholder="name@example.com">
+    <label>رقم الطلب في زد (اختياري)</label><input id="no" dir="ltr" inputmode="numeric" autocomplete="off">
+    <label>المنتجات اللي اشتراها</label>
+    <div class="chips" id="np">${P.filter(p => p.active).map((p, i) => `<button class="chip ${i === 0 ? "on" : ""}" data-p="${esc(p.code)}">${esc(p.name)}</button>`).join("")}</div>
+    <div class="actions"><button id="create">إنشاء الحساب</button></div>
+    <p class="msg" id="cm"></p>
+    <div class="out" id="cout" hidden></div>
+  </div>
+  <div class="card">
+    <h2>العملاء (${S.customers.length})${need ? ` <span class="badge">${need} يحتاج كلمة مرور</span>` : ""}</h2>
+    <input id="q" placeholder="ابحث بالإيميل" dir="ltr" value="${esc(filter)}">
+    <div style="margin-top:10px">${custs.map(c => {
+      const own = byEmail[c.email] || [];
+      return `<div class="cust" data-e="${esc(c.email)}">
+        <div class="ch"><b>${esc(c.email)}</b>${c.password_set ? "" : `<span class="badge">يحتاج كلمة مرور</span>`}</div>
+        <div class="chips" style="margin-top:8px">${P.map(p => { const x = own.find(o => o.product_code === p.code);
+          const st = !x ? "" : x.active ? "on" : "off";
+          return `<button class="chip ${st}" data-t="${esc(p.code)}" title="${x ? (x.active ? "اضغط للإيقاف" : "اضغط للتفعيل") : "اضغط لإعطائه المنتج"}">${esc(p.name)}${x && x.order_id ? " · " + esc(x.order_id) : ""}</button>`; }).join("")}</div>
+        <div class="actions"><button class="g" data-r>كلمة مرور جديدة</button></div>
+        <div class="out" hidden></div>
+      </div>`; }).join("") || `<p class="muted">لا يوجد عملاء.</p>`}</div>
+    <p class="muted">المنتج الملوّن = مفعّل. المشطوب = موقوف. الأبيض = ما اشتراه. اضغط على المنتج لتغيير حالته.</p>
+  </div>
+  <div class="card">
+    <h2>المنتجات</h2>
+    <div class="chips">${P.map(p => `<span class="chip">${esc(p.name)} · <span dir="ltr">${esc(p.code)}</span></span>`).join("")}</div>
+    <label>اسم منتج جديد</label><input id="pn" placeholder="مثال: بنك الأهداف التفاعلي">
+    <label>رمزه (بالإنجليزي الصغير، بدون مسافات)</label><input id="pc" dir="ltr" placeholder="goals">
+    <label>وصف قصير يظهر للعميل</label><input id="pd">
+    <label>إيموجي للبطاقة</label><input id="pi" placeholder="🎯">
+    <label>رابط المنتج في متجر زد (اختياري)</label><input id="ps" dir="ltr" placeholder="https://otindependent.zid.store/...">
+    <p class="muted">رابط الأداة يكون تلقائيًا: الرمز + .html (مثل goals.html)، وملفاتها في مجلد بنفس الرمز داخل مخزن app.</p>
+    <div class="actions"><button class="g" id="addp">إضافة منتج</button></div>
+    <p class="msg" id="pm"></p>
+  </div>`;
+
+  $("np").onclick = e => { const b = e.target.closest("[data-p]"); if (b) b.classList.toggle("on"); };
+  $("q").oninput = e => { filter = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const q = $("q"); q.focus(); q.setSelectionRange(pos, pos); };
+  $("create").onclick = async () => {
+    const email = $("ne").value.trim().toLowerCase();
+    const products = [...document.querySelectorAll("#np .on")].map(b => b.dataset.p);
+    if (!products.length) { $("cm").textContent = "اختر منتجًا واحدًا على الأقل."; $("cm").className = "msg bad"; return; }
+    $("create").disabled = true; $("cm").textContent = "جاري الإنشاء..."; $("cm").className = "msg";
+    try {
+      const r = await call({ action: "create_customer", email, products, order_id: $("no").value.trim() || null });
+      await load(); render();
+      if (r.password) { $("cm").textContent = "تم إنشاء الحساب ✓"; $("cm").className = "msg ok"; showPassword($("cout"), email, r.password); }
+      else { $("cm").textContent = "العميل موجود من قبل: أضفنا له المنتجات. إذا يحتاج كلمة مرور اضغط (كلمة مرور جديدة) عنده."; $("cm").className = "msg ok"; }
+    } catch (e) { $("cm").textContent = "تعذر: " + e.message; $("cm").className = "msg bad"; $("create").disabled = false; }
+  };
+  document.querySelectorAll(".cust").forEach(card => {
+    const email = card.dataset.e;
+    card.querySelector("[data-r]").onclick = async ev => {
+      if (!confirm("إنشاء كلمة مرور جديدة لـ " + email + "؟ القديمة بتتوقف.")) return;
+      ev.target.disabled = true;
+      try { const r = await call({ action: "reset_password", email }); S.customers.forEach(c => { if (c.email === email) c.password_set = true; });
+        showPassword(card.querySelector(".out"), email, r.password); }
+      catch (e) { alert("تعذر: " + e.message); }
+      ev.target.disabled = false;
+    };
+    card.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => {
+      const own = S.purchases.find(x => x.email === email && x.product_code === b.dataset.t);
+      const action = own && own.active ? "revoke" : "grant";
+      if (action === "revoke" && !confirm("إيقاف هذا المنتج عن " + email + "؟")) return;
+      b.disabled = true;
+      try { await call({ action, email, product: b.dataset.t }); await load(); render(); }
+      catch (e) { alert("تعذر: " + e.message); b.disabled = false; }
+    });
+  });
+  $("addp").onclick = async () => {
+    try { await call({ action: "add_product", code: $("pc").value, name: $("pn").value, description: $("pd").value, icon: $("pi").value, store_url: $("ps").value }); await load(); render(); }
+    catch (e) { $("pm").textContent = "تعذر: " + e.message; $("pm").className = "msg bad"; }
+  };
+}
+
+$("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+(async () => { const { data: { session } } = await sb.auth.getSession(); session ? panel() : login(); })();
+</script>
+</body>
+</html>
