@@ -77,6 +77,7 @@ function login(msg) {
     const { error } = await sb.auth.signInWithPassword({ email, password });
     $("li").disabled = false;
     if (error) { $("lm").textContent = "الإيميل أو كلمة المرور غير صحيحة."; return; }
+    try { await sb.auth.signOut({ scope: "others" }); } catch (e) {}
     products();
   };
   $("li").onclick = go; $("pw").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
@@ -86,7 +87,8 @@ async function products() {
   $("accB").hidden = $("outB").hidden = false;
   m.innerHTML = `<div class="card"><p class="muted">جاري التحميل...</p></div>`;
   const { data: { user } } = await sb.auth.getUser();
-  if (!user) return login();
+  if (!user) { await sb.auth.signOut({ scope: "local" }); return login(); }
+  startGuard();
   const [p, x] = await Promise.all([
     sb.from("products").select("*").eq("active", true).order("created_at"),
     sb.from("purchases").select("product_code, active").eq("active", true),
@@ -126,6 +128,24 @@ function account() {
     if (!error) { $("p1").value = ""; $("p2").value = ""; }
   };
 }
+
+// ===== جهاز واحد بنفس الوقت =====
+let guardOn = false;
+async function guardSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const { error } = await sb.auth.getUser();
+  if (error && (error.status === 401 || error.status === 403 || /session/i.test(error.message || ""))) {
+    await sb.auth.signOut({ scope: "local" });
+    onKicked();
+  }
+}
+function startGuard() {
+  if (guardOn) return; guardOn = true;
+  setInterval(guardSession, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) guardSession(); });
+}
+function onKicked() { login("حسابك انفتح على جهاز آخر، فطلعناك من هذا الجهاز. الحساب يشتغل على جهاز واحد بنفس الوقت. إذا ما كنت أنت، ادخل وغيّر كلمة المرور من (حسابي)."); }
 $("accB").onclick = account;
 $("outB").onclick = async () => { await sb.auth.signOut(); login(); };
 (async () => { const { data: { session } } = await sb.auth.getSession(); session ? products() : login(); })();

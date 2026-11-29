@@ -717,6 +717,7 @@ function loginScreen(msg) {
     const { data, error } = await sb.auth.signInWithPassword({ email, password });
     $("#li").disabled = false;
     if (error) { $("#lm").textContent = "الإيميل أو كلمة المرور غير صحيحة."; return; }
+    try { await sb.auth.signOut({ scope: "others" }); } catch (e) {}
     enter(data.session);
   };
   $("#li").onclick = go;
@@ -735,6 +736,7 @@ async function enter(session) {
   DB = loadAll();
   homeBtn.hidden = outBtn.hidden = accBtn.hidden = false;
   $("#lic").textContent = "مرخص لـ: " + email;
+  startGuard();
   if (cur()) actList(); else home();
 }
 function account() {
@@ -759,6 +761,24 @@ function account() {
     if (!error) { $("#p1").value = ""; $("#p2").value = ""; }
   };
 }
+
+// ===== جهاز واحد بنفس الوقت =====
+let guardOn = false;
+async function guardSession() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const { error } = await sb.auth.getUser();
+  if (error && (error.status === 401 || error.status === 403 || /session/i.test(error.message || ""))) {
+    await sb.auth.signOut({ scope: "local" });
+    onKicked();
+  }
+}
+function startGuard() {
+  if (guardOn) return; guardOn = true;
+  setInterval(guardSession, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) guardSession(); });
+}
+function onKicked() { stopTimer(); loginScreen("حسابك انفتح على جهاز آخر، فطلعناك من هذا الجهاز. الحساب يشتغل على جهاز واحد بنفس الوقت. إذا ما كنت أنت، ادخل وغيّر كلمة المرور من (حسابي)."); }
 accBtn.onclick = () => { stopTimer(); location.href = "./"; };
 outBtn.onclick = async () => { stopTimer(); await sb.auth.signOut(); location.href = "./"; };
 (async () => {
