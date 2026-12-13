@@ -490,7 +490,7 @@ function pick(ev, el) {
   const hs = ray.intersectObjects(sprites, false);
   const nv = nerveMeshes.filter(m => m.visible);
   const hn = ray.intersectObjects(nv, false);
-  const meshes = ['m', 't', 'b'].map(k => groups[k]).filter(g => g && g.visible && !(k === 'm' && state.layer === 'nerves'));
+  const meshes = ['m', 't', 'b'].filter(k => groups[k] && groups[k].visible && !(k === 'm' && state.layer === 'nerves')).map(k => groups[k]);
   const hm = ray.intersectObjects(meshes, false);
   if (hn.length && (!hm.length || hn[0].distance < hm[0].distance + 0.02 || state.layer === 'nerves')) { if (!hs.length || hn[0].distance < hs[0].distance) return { nerve: hn[0].object.userData.nerve }; }
   if (hs.length && (!hm.length || hs[0].distance < hm[0].distance + 0.03)) return hs[0].object.userData;
@@ -503,7 +503,7 @@ function setupPointer(el) {
   el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
   el.addEventListener('pointerup', e => {
     if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); const dt = performance.now() - down.t; down = null;
-    if (moved > 7 || dt > 600) return;
+    if (moved > 10 || dt > 900) return;
     const hit = pick(e, el); V.onPick && V.onPick(hit);
   });
   let hov = 0;
