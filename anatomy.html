@@ -52,7 +52,7 @@ main.layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.05fr
 .figlabel{position:absolute;top:6px;inset-inline:0;text-align:center;pointer-events:none}
 .figlabel span{display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;opacity:0;transform:translateY(-4px);transition:.18s}
 .figlabel span.show{opacity:1;transform:none}
-.v3d{position:relative;width:100%;height:calc(100vh - 230px);min-height:420px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#eef5f5 70%,#e3eeee 100%);touch-action:none}
+.v3d{position:relative;width:100%;height:calc(100vh - 290px);min-height:400px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#ffffff 0%,#eef5f5 70%,#e3eeee 100%);touch-action:none}
 @media (prefers-color-scheme:dark){.v3d{background:radial-gradient(ellipse at 50% 40%,#1f3434 0%,#142323 75%)}}
 .v3d canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
 .v3load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:var(--muted);font-size:14px;z-index:2}
@@ -287,6 +287,23 @@ header.top{border-bottom:3px solid var(--yel);box-shadow:none}
 .note.red{display:flex;gap:8px;align-items:flex-start;background:var(--redbg);color:var(--red);margin-bottom:10px}
 .note.red .ic{font-size:20px;margin-top:1px}
 .mbox{border-radius:12px}
+.gamebar{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:10px 12px;border:1.5px dashed var(--yel);border-radius:10px;background:var(--yelsoft);text-align:start}
+.gamebar:hover{border-style:solid}.gamebar .gbi{flex:none;width:36px;height:36px;border-radius:8px;background:var(--yel);color:#3d2c00;display:grid;place-items:center;font-size:20px}
+.gamebar .gbt{flex:1;min-width:0}.gamebar .gbt b{display:block;font-size:14.5px}.gamebar .gbt small{display:block;font-size:12.5px;color:var(--muted)}
+.gamebar .gbs{flex:none;font-weight:800;font-size:13px;color:var(--teal);border:1px solid var(--teal);border-radius:6px;padding:4px 10px}
+@media (prefers-color-scheme:dark){.gamebar .gbs{color:#9FD6D3;border-color:#9FD6D3}}
+.glegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.gguesses{display:grid;gap:6px;margin-bottom:12px}.grow{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-weight:700}
+.grow.g{border-color:#3f9a6a;background:#E3F3EA}.grow.y{border-color:var(--yel);background:var(--yelsoft)}.grow.r{background:var(--redbg);border-color:#e2b3aa}
+@media (prefers-color-scheme:dark){.grow.g{background:#1d3a2b}.grow.r{border-color:#5c3129}}
+.gcount{font-size:13px;font-weight:800;color:var(--teal);margin-bottom:6px}
+.gsearch input{border-radius:8px}.gopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ghints{display:grid;gap:6px}.gh{border-inline-start:3px solid var(--yel);padding:2px 12px;font-size:14.5px;line-height:1.7}.gh b{display:block;font-size:12.5px;color:var(--teal)}
+.gres{text-align:center;border:1px solid var(--line2);border-radius:10px;padding:16px;background:var(--surface)}.gres>b{display:block;font-size:19px;margin-bottom:6px}.gres.win>b{color:#2f7d55}.gres.lose>b{color:var(--red)}
+.gans{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14.5px}.gtiles{font-size:26px;letter-spacing:4px;margin-top:8px;direction:ltr}
+.gstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.gstats span{font-size:11.5px;color:var(--muted);display:flex;flex-direction:column}.gstats b{font-size:20px;color:var(--ink);font-family:var(--mono)}
+.gnext{margin-top:12px;font-size:13px;color:var(--muted)}.gnext b{font-family:var(--mono);color:var(--teal);font-size:15px}
+
 .mintro{background:var(--tint);border-radius:10px;padding:14px 16px;margin-bottom:6px}.mintro>b{font-size:15.5px}.mintro p{margin:4px 0 8px;font-size:14.5px;line-height:1.75}
 .gsvg{display:block;width:100%;max-width:320px;margin:4px auto 6px;direction:ltr}.gsvg .g1{stroke:var(--teal);stroke-width:7;stroke-linecap:round}.gsvg .g2{stroke:#C99A12;stroke-width:7;stroke-linecap:round}.gsvg .ga{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 3}.gsvg .gc{fill:var(--surface);stroke:var(--ink);stroke-width:2}.gsvg .gd{fill:var(--ink)}.gsvg .gt{font:700 12px Almarai,Tahoma,sans-serif;fill:var(--ink)}.gsvg .gn{font-size:15px}
 .mhow b{font-size:14px}
@@ -824,7 +841,7 @@ ar: {title:"مستقل التشريح والإصابات", hs:"المناطق ·
  free:"أداة مجانية", aLead:"أداة مجانية من منصة مستقل، ومرجع تفاعلي سريع لطلاب العلاج الوظيفي والعلاج الطبيعي ومتدربي الامتياز والأخصائيين: تضغط على منطقة في الجسم وتشوف العظام والمفاصل والعضلات والأعصاب والإصابات الشائعة. وكل عصب أو عضلة لها تعريف، وتحته أبرز إصاباتها وش تسبب، ومن كل إصابة تقدر تفتح الاختبارات السريرية المرتبطة فيها.",
  cR:"منطقة", cN:"عصب", cM:"عضلة", cI:"إصابة", cT:"اختبار", cRt:"جذر عصبي",
  aNote:"الأداة مادة تعليمية ومساندة، ولا تغني عن التقييم والحكم السريري للأخصائي، ولا عن التشخيص الطبي. الاختبارات السريرية تُفسَّر مع التاريخ المرضي وباقي الفحص. بروتوكولات ما بعد العمليات والكسور تكون حسب الجرّاح والأخصائي المعالج.",
- aRefs:"المصادر والمراجع", aEdu:"المحتوى مُعدّ لأغراض تعليمية ومساندة، ويُراجع مع المصادر الأصلية وسياسات المنشأة.", aFrom:"من منصة مستقل", aStore:"ملفات وبرامج عملية للعلاج الوظيفي:", toFig:"رجوع للمجسم", a3d:"المجسم ثلاثي الأبعاد مبني على BodyParts3D، © The Database Center for Life Science، برخصة CC BY 4.0، مع تبسيط المجسم وتلوين الأوتار، وإضافة تخطيطية لعضلتي Rectus abdominis و Latissimus dorsi. الأعصاب الطرفية مرسومة بشكل تخطيطي على مسارها التشريحي لأنها غير موجودة في المجسم الأصلي. المجسم لذكر بالغ، والتشريح يختلف بين الناس.", fail3d:"تعذّر تحميل المجسم ثلاثي الأبعاد، فعرضنا المجسم المبسّط.", lNerves:"الأعصاب", defT:"التعريف", romShort:"مدى الحركة", mmtShort:"قوة العضلة", gAxis:"المحور", gStat:"الذراع الثابت", gMov:"الذراع المتحرك", romWhat:"وش هو ROM؟", romWhatT:"مدى حركة المفصل بالدرجات. تقيسه بجهاز الـ Goniometer: محوره على المفصل، وذراع ثابت على العظمة اللي ما تتحرك، وذراع يتحرك مع العظمة اللي تتحرك.", romHow:"طريقة القياس بخمس خطوات:", romS1:"حط المريض في الوضعية المكتوبة.", romS2:"حط محور الجهاز على المعلَم العظمي المكتوب.", romS3:"ثبّت الذراع الثابت على العظمة القريبة.", romS4:"خل المريض يتحرك لآخر مدى، والذراع المتحرك يمشي مع العظمة البعيدة.", romS5:"اقرأ الزاوية وقارنها بالطبيعي.", normal:"الطبيعي", rs1:"الوضعية:", rs2:"المحور على:", rs3:"الذراع الثابت على:", rs4:"الذراع المتحرك على:", rs5:"الطبيعي:", mmtWhat:"وش هو MMT؟", mmtWhatT:"فحص يدوي لقوة العضلة، ودرجته من 0 إلى 5. تبدأ دايم بالحركة ضد الجاذبية.", mq1:"يقدر يكمل الحركة كاملة ضد الجاذبية؟", yes:"إي", no:"لا", mq1y:"ضيف مقاومة: يتحمل مقاومة كاملة = 5، متوسطة = 4، ما يتحمل = 3", mq1n:"جرّب الحركة مع إلغاء الجاذبية (حركة أفقية): مدى كامل = 2، انقباض بدون حركة = 1، ما فيه انقباض = 0", mmtTap:"اضغط على الحركة عشان تشوف خطوات الفحص.", ms1:"الوضعية:", ms2:"اطلب منه:", ms3:"ثبّت الجزء القريب من المفصل عشان ما يعوّض بحركة ثانية.", ms4:"إذا كمّل الحركة، حط المقاومة على:", ms5:"قيّم الدرجة حسب الجدول فوق.", measTitle:"ROM و MMT", measSub:"مرجع سريع للقياس", measCta:"المدى الطبيعي لكل حركة ومكان الـ Goniometer، ودرجات وطريقة فحص قوة العضلات", measLead:"اضغط على الحركة عشان تشوف الوضعية ومكان الـ Goniometer.", mPos:"الوضعية", mAxis:"المحور", mStat:"الذراع الثابت", mMov:"الذراع المتحرك", mmtScale:"درجات قوة العضلات", mmtList:"طريقة فحص العضلات", mmtSec:"فحص القوة (MMT)", mMove:"الحركة", mRes:"المقاومة", romSrc:"القيم الطبيعية حسب AAOS (Norkin & White)، وتختلف حسب العمر والشخص.", actTitle:"تحليل النشاط", actSub:"Activity analysis · وش يحتاج النشاط من الجسم", actCta:"اختر نشاط يومي وشوف العضلات والأعصاب والمدى الحركي اللي يحتاجها، والإصابات اللي تأثر عليه", actLead:"اختر نشاط، وتتلوّن على المجسم العضلات الأساسية اللي يحتاجها.", actSteps:"خطوات النشاط", actRom:"المتطلبات الحركية (ROM)", actGrip:"نوع القبضة (Prehension)", actMus:"العضلات الأساسية", actMusNote:"ملوّنة بالأصفر على المجسم", actNv:"الأعصاب والجذور", actOther:"مكونات ثانية (Client factors)", actInj:"إصابات تأثر على هالنشاط", actAdapt:"تعديلات وأدوات مساعدة", actAff:"أنشطة يومية تتأثر", actUse:"أنشطة تعتمد على هالعضلة", actN:"نشاط", fxT:"الأثر الوظيفي", rxT:"دور المعالج (OT/PT)", pending:"بانتظار المراجعة", isoM:"عرض العضلة لوحدها", share:"مشاركة", download:"تحميل الصورة", copyLink:"نسخ الرابط", copied:"تم النسخ", close:"إغلاق", cardMaking:"جاري تجهيز البطاقة…", cardFail:"تعذّر تجهيز البطاقة.", cardM:"عضلة", cardI:"إصابة", cardN:"عصب", dayM:"عضلة اليوم", dayI:"إصابة اليوم", locShort:"حدّد الإصابة", locTitle:"حدّد مستوى الإصابة", locSub:"جذر، ضفيرة، أو عصب طرفي؟", locCta:"اختر الأعراض والعلامات، والأداة تقترح مستوى الإصابة", locHow:"اختر اللي لقيته في الفحص (ضعف، إحساس، Reflexes، علامات). كل ما زادت العلامات صارت النتيجة أدق، والنتائج تتحدث مباشرة.", locEmpty:"اختر علامة أو أكثر عشان تطلع النتائج.", locNone:"ما فيه نمط واضح يطابق هالعلامات. جرّب تضيف أو تشيل علامات.", locFor:"يدعمها:", locUnexp:"{n} علامة ما يفسرها هالاحتمال", locNext:"افحص كمان:", locOpen:"افتح الصفحة", locClear:"مسح الكل", locChosen:"علامة مختارة", locRes:"الاحتمالات الأقرب", locRed:"علامات خطر (Red flags): احتمال Cauda equina، تحتاج تحويل فوري للطوارئ.", locNote:"أداة تعليمية تساعد على التفكير السريري، وما تغني عن الفحص الكامل وتخطيط الأعصاب (NCS/EMG) وتقييم الطبيب.", cord:"Spinal cord", cordNote:"الحبل الشوكي، ومنه تطلع جذور الأعصاب. شوف طبقة Dermatomes عشان مستويات الجذور.", lMus:"العضلات", lBones:"العظام", lPins:"الإصابات الشائعة", reset:"إعادة الضبط", showAll:"إظهار الكل", hideM:"إخفاء من المجسم (عشان تشوف اللي تحتها)", loading:"جاري تحميل المجسم ثلاثي الأبعاد…", hint3d:"اسحب للتدوير · قرّب بإصبعين · اضغط على عضلة أو عظمة أو عصب أو علامة الإصابة الحمراء", meshNote:"هذي العضلة موجودة في المجسم، وما لها صفحة شرح مفصلة في الأداة. افتح المنطقة عشان تشوف العضلات والأعصاب والإصابات المشروحة.", boneNote:"جزء من المجسم ثلاثي الأبعاد. افتح المنطقة عشان تشوف العظام والعضلات والأعصاب والإصابات."},
+ aRefs:"المصادر والمراجع", aEdu:"المحتوى مُعدّ لأغراض تعليمية ومساندة، ويُراجع مع المصادر الأصلية وسياسات المنشأة.", aFrom:"من منصة مستقل", aStore:"ملفات وبرامج عملية للعلاج الوظيفي:", toFig:"رجوع للمجسم", a3d:"المجسم ثلاثي الأبعاد مبني على BodyParts3D، © The Database Center for Life Science، برخصة CC BY 4.0، مع تبسيط المجسم وتلوين الأوتار، وإضافة تخطيطية لعضلتي Rectus abdominis و Latissimus dorsi. الأعصاب الطرفية مرسومة بشكل تخطيطي على مسارها التشريحي لأنها غير موجودة في المجسم الأصلي. المجسم لذكر بالغ، والتشريح يختلف بين الناس.", fail3d:"تعذّر تحميل المجسم ثلاثي الأبعاد، فعرضنا المجسم المبسّط.", lNerves:"الأعصاب", defT:"التعريف", gTitle:"تحدّي اليوم", gTitleS:"تحدّي مستقل", gSub:"خمّن العضلة الملوّنة على المجسم", gHow:"العضلة الملوّنة بالأصفر على المجسم، وش اسمها؟ عندك 5 محاولات، ومع كل محاولة غلط يطلع لك تلميح. لفّ المجسم وقرّب عشان تشوفها زين.", gLg:"صح", gLy:"قريبة (نفس العصب أو المنطقة)", gLr:"بعيدة", gTry:"المحاولة", gOf:"من", gPh:"اكتب اسم العضلة بالإنجليزي…", gHints:"التلميحات", gH1:"المنطقة", gH2:"العصب", gH3:"الجذور", gH4:"وظيفتها", gH5:"إصابة مشهورة", gWin:"صح عليك! 👏", gLose:"خلصت المحاولات", gAns:"الجواب:", gShare:"شارك نتيجتك", gShareT:"خمّن العضلة من المجسم 3D في مستقل التشريح والإصابات 👇", gPlayed:"لعبت", gWins:"فوز", gStreak:"أيام متتالية", gBest:"أفضل سلسلة", gNext:"التحدي الجاي بعد", gSolved:"حليته", gSeeAns:"شوف الجواب", gPlay:"العب", gQ:"؟", romShort:"مدى الحركة", mmtShort:"قوة العضلة", gAxis:"المحور", gStat:"الذراع الثابت", gMov:"الذراع المتحرك", romWhat:"وش هو ROM؟", romWhatT:"مدى حركة المفصل بالدرجات. تقيسه بجهاز الـ Goniometer: محوره على المفصل، وذراع ثابت على العظمة اللي ما تتحرك، وذراع يتحرك مع العظمة اللي تتحرك.", romHow:"طريقة القياس بخمس خطوات:", romS1:"حط المريض في الوضعية المكتوبة.", romS2:"حط محور الجهاز على المعلَم العظمي المكتوب.", romS3:"ثبّت الذراع الثابت على العظمة القريبة.", romS4:"خل المريض يتحرك لآخر مدى، والذراع المتحرك يمشي مع العظمة البعيدة.", romS5:"اقرأ الزاوية وقارنها بالطبيعي.", normal:"الطبيعي", rs1:"الوضعية:", rs2:"المحور على:", rs3:"الذراع الثابت على:", rs4:"الذراع المتحرك على:", rs5:"الطبيعي:", mmtWhat:"وش هو MMT؟", mmtWhatT:"فحص يدوي لقوة العضلة، ودرجته من 0 إلى 5. تبدأ دايم بالحركة ضد الجاذبية.", mq1:"يقدر يكمل الحركة كاملة ضد الجاذبية؟", yes:"إي", no:"لا", mq1y:"ضيف مقاومة: يتحمل مقاومة كاملة = 5، متوسطة = 4، ما يتحمل = 3", mq1n:"جرّب الحركة مع إلغاء الجاذبية (حركة أفقية): مدى كامل = 2، انقباض بدون حركة = 1، ما فيه انقباض = 0", mmtTap:"اضغط على الحركة عشان تشوف خطوات الفحص.", ms1:"الوضعية:", ms2:"اطلب منه:", ms3:"ثبّت الجزء القريب من المفصل عشان ما يعوّض بحركة ثانية.", ms4:"إذا كمّل الحركة، حط المقاومة على:", ms5:"قيّم الدرجة حسب الجدول فوق.", measTitle:"ROM و MMT", measSub:"مرجع سريع للقياس", measCta:"المدى الطبيعي لكل حركة ومكان الـ Goniometer، ودرجات وطريقة فحص قوة العضلات", measLead:"اضغط على الحركة عشان تشوف الوضعية ومكان الـ Goniometer.", mPos:"الوضعية", mAxis:"المحور", mStat:"الذراع الثابت", mMov:"الذراع المتحرك", mmtScale:"درجات قوة العضلات", mmtList:"طريقة فحص العضلات", mmtSec:"فحص القوة (MMT)", mMove:"الحركة", mRes:"المقاومة", romSrc:"القيم الطبيعية حسب AAOS (Norkin & White)، وتختلف حسب العمر والشخص.", actTitle:"تحليل النشاط", actSub:"Activity analysis · وش يحتاج النشاط من الجسم", actCta:"اختر نشاط يومي وشوف العضلات والأعصاب والمدى الحركي اللي يحتاجها، والإصابات اللي تأثر عليه", actLead:"اختر نشاط، وتتلوّن على المجسم العضلات الأساسية اللي يحتاجها.", actSteps:"خطوات النشاط", actRom:"المتطلبات الحركية (ROM)", actGrip:"نوع القبضة (Prehension)", actMus:"العضلات الأساسية", actMusNote:"ملوّنة بالأصفر على المجسم", actNv:"الأعصاب والجذور", actOther:"مكونات ثانية (Client factors)", actInj:"إصابات تأثر على هالنشاط", actAdapt:"تعديلات وأدوات مساعدة", actAff:"أنشطة يومية تتأثر", actUse:"أنشطة تعتمد على هالعضلة", actN:"نشاط", fxT:"الأثر الوظيفي", rxT:"دور المعالج (OT/PT)", pending:"بانتظار المراجعة", isoM:"عرض العضلة لوحدها", share:"مشاركة", download:"تحميل الصورة", copyLink:"نسخ الرابط", copied:"تم النسخ", close:"إغلاق", cardMaking:"جاري تجهيز البطاقة…", cardFail:"تعذّر تجهيز البطاقة.", cardM:"عضلة", cardI:"إصابة", cardN:"عصب", dayM:"عضلة اليوم", dayI:"إصابة اليوم", locShort:"حدّد الإصابة", locTitle:"حدّد مستوى الإصابة", locSub:"جذر، ضفيرة، أو عصب طرفي؟", locCta:"اختر الأعراض والعلامات، والأداة تقترح مستوى الإصابة", locHow:"اختر اللي لقيته في الفحص (ضعف، إحساس، Reflexes، علامات). كل ما زادت العلامات صارت النتيجة أدق، والنتائج تتحدث مباشرة.", locEmpty:"اختر علامة أو أكثر عشان تطلع النتائج.", locNone:"ما فيه نمط واضح يطابق هالعلامات. جرّب تضيف أو تشيل علامات.", locFor:"يدعمها:", locUnexp:"{n} علامة ما يفسرها هالاحتمال", locNext:"افحص كمان:", locOpen:"افتح الصفحة", locClear:"مسح الكل", locChosen:"علامة مختارة", locRes:"الاحتمالات الأقرب", locRed:"علامات خطر (Red flags): احتمال Cauda equina، تحتاج تحويل فوري للطوارئ.", locNote:"أداة تعليمية تساعد على التفكير السريري، وما تغني عن الفحص الكامل وتخطيط الأعصاب (NCS/EMG) وتقييم الطبيب.", cord:"Spinal cord", cordNote:"الحبل الشوكي، ومنه تطلع جذور الأعصاب. شوف طبقة Dermatomes عشان مستويات الجذور.", lMus:"العضلات", lBones:"العظام", lPins:"الإصابات الشائعة", reset:"إعادة الضبط", showAll:"إظهار الكل", hideM:"إخفاء من المجسم (عشان تشوف اللي تحتها)", loading:"جاري تحميل المجسم ثلاثي الأبعاد…", hint3d:"اسحب للتدوير · قرّب بإصبعين · اضغط على عضلة أو عظمة أو عصب أو علامة الإصابة الحمراء", meshNote:"هذي العضلة موجودة في المجسم، وما لها صفحة شرح مفصلة في الأداة. افتح المنطقة عشان تشوف العضلات والأعصاب والإصابات المشروحة.", boneNote:"جزء من المجسم ثلاثي الأبعاد. افتح المنطقة عشان تشوف العظام والعضلات والأعصاب والإصابات."},
 en: {title:"Anatomy & Injuries", hs:"Regions · Nerves · Muscles · Injuries · Tests", langBtn:"عربي", about:"About", brand:"otindependent platform", tagline:"Toward the independent therapist",
  lic:'Free tool · <a href="https://otindependent.zid.store" style="color:inherit">otindependent.zid.store</a><br>Instagram @ot_ind · X @ot_indp · TikTok @ot_indp',
  regions:"Regions", front:"Front", backV:"Back", ph:"Search: nerve, injury, muscle, test…", hint:"Tap any region or joint", hintD:"Each colour = one spinal root · tap anywhere on the body to open it",
@@ -842,7 +859,7 @@ en: {title:"Anatomy & Injuries", hs:"Regions · Nerves · Muscles · Injuries ·
  free:"Free tool", aLead:"A free tool from otindependent platform: a quick interactive reference for occupational therapy and physical therapy students, interns and therapists. Tap a region of the body to see its bones, joints, muscles, nerves and common injuries. Every nerve and muscle has a definition followed by its main injuries and what they cause, and every injury opens its related clinical tests.",
  cR:"regions", cN:"nerves", cM:"muscles", cI:"injuries", cT:"tests", cRt:"nerve roots",
  aNote:"This tool is an educational and supporting resource. It does not replace the therapist's assessment and clinical reasoning, or medical diagnosis. Clinical tests are interpreted with the history and the rest of the examination. Post-operative and fracture protocols follow the surgeon and the treating therapist.",
- aRefs:"References", aEdu:"Content is prepared for educational and supporting purposes and should be checked against the original sources and facility policies.", aFrom:"From otindependent platform", aStore:"Practical OT files and programs:", toFig:"Back to the body", a3d:"The 3D model is based on BodyParts3D, © The Database Center for Life Science, licensed CC BY 4.0. It was simplified, tendon colouring was added, rectus abdominis and latissimus dorsi were added schematically, and the peripheral nerves are drawn schematically along their anatomical course because they are missing from the source model. The model is an adult male; anatomy varies between people.", fail3d:"The 3D model could not be loaded, so the simple figure is shown.", lNerves:"Nerves", defT:"Definition", romShort:"Range of motion", mmtShort:"Muscle strength", gAxis:"Axis", gStat:"Stationary arm", gMov:"Moving arm", romWhat:"What is ROM?", romWhatT:"How far a joint moves, in degrees. You measure it with a goniometer: its axis sits on the joint, the stationary arm stays on the bone that does not move and the moving arm follows the bone that moves.", romHow:"Measuring in five steps:", romS1:"Place the patient in the listed position.", romS2:"Put the goniometer axis on the listed bony landmark.", romS3:"Line the stationary arm up with the proximal bone.", romS4:"Have the patient move to end range; the moving arm follows the distal bone.", romS5:"Read the angle and compare it with normal.", normal:"Normal", rs1:"Position:", rs2:"Axis on:", rs3:"Stationary arm along:", rs4:"Moving arm along:", rs5:"Normal:", mmtWhat:"What is MMT?", mmtWhatT:"A manual test of muscle strength, graded 0 to 5. Always start with the movement against gravity.", mq1:"Can they complete the full movement against gravity?", yes:"Yes", no:"No", mq1y:"Add resistance: holds full resistance = 5, moderate = 4, none = 3", mq1n:"Test with gravity eliminated (horizontal movement): full range = 2, contraction without movement = 1, no contraction = 0", mmtTap:"Tap a movement to see the test steps.", ms1:"Position:", ms2:"Ask them to:", ms3:"Stabilise the proximal segment so they cannot substitute another movement.", ms4:"If they complete the movement, resist at:", ms5:"Grade it using the scale above.", measTitle:"ROM & MMT", measSub:"Quick measurement reference", measCta:"Normal range for each movement with goniometer placement, plus muscle grades and how to test each muscle", measLead:"Tap a movement to see the position and goniometer placement.", mPos:"Position", mAxis:"Axis", mStat:"Stationary arm", mMov:"Moving arm", mmtScale:"Muscle strength grades", mmtList:"How to test each muscle", mmtSec:"Strength test (MMT)", mMove:"Movement", mRes:"Resistance", romSrc:"Normal values per AAOS (Norkin & White); they vary with age and between people.", actTitle:"Activity analysis", actSub:"What each activity needs from the body", actCta:"Pick an everyday activity to see the muscles, nerves and range of motion it needs, and the injuries that get in its way", actLead:"Pick an activity and its key muscles light up on the model.", actSteps:"Task steps", actRom:"Movement demands (ROM)", actGrip:"Prehension", actMus:"Key muscles", actMusNote:"highlighted in yellow on the model", actNv:"Nerves & roots", actOther:"Other components (client factors)", actInj:"Injuries that affect this activity", actAdapt:"Adaptations & assistive devices", actAff:"Everyday activities affected", actUse:"Activities that rely on this muscle", actN:"activities", fxT:"Functional impact", rxT:"Therapist's role (OT/PT)", pending:"pending review", isoM:"Show this muscle alone", share:"Share", download:"Download image", copyLink:"Copy link", copied:"Copied", close:"Close", cardMaking:"Preparing the card…", cardFail:"The card could not be prepared.", cardM:"Muscle", cardI:"Injury", cardN:"Nerve", dayM:"Muscle of the day", dayI:"Injury of the day", locShort:"Localize", locTitle:"Localize the lesion", locSub:"Root, plexus or peripheral nerve?", locCta:"Pick the signs and symptoms; the tool suggests the lesion level", locHow:"Select what you found on examination (weakness, sensation, reflexes, signs). The more findings, the sharper the result; results update instantly.", locEmpty:"Select one or more findings to see results.", locNone:"No clear pattern matches these findings. Try adding or removing some.", locFor:"Supported by:", locUnexp:"{n} finding(s) not explained by this option", locNext:"Also check:", locOpen:"Open page", locClear:"Clear all", locChosen:"selected", locRes:"Closest matches", locRed:"Red flags: possible cauda equina, needs immediate emergency referral.", locNote:"An educational aid for clinical reasoning. It does not replace a full examination, nerve conduction studies (NCS/EMG) or medical assessment.", cord:"Spinal cord", cordNote:"The spinal cord, where the nerve roots arise. See the Dermatomes layer for root levels.", lMus:"Muscles", lBones:"Skeleton", lPins:"Common injuries", reset:"Reset", showAll:"Show all", hideM:"Hide on the model (to see what is underneath)", loading:"Loading the 3D model…", hint3d:"Drag to rotate · pinch to zoom · tap a muscle, bone, nerve or a red injury marker", meshNote:"This muscle is on the model but has no detailed page in the tool. Open the region to see the muscles, nerves and injuries that are covered.", boneNote:"Part of the 3D model. Open the region to see its bones, muscles, nerves and injuries."}
+ aRefs:"References", aEdu:"Content is prepared for educational and supporting purposes and should be checked against the original sources and facility policies.", aFrom:"From otindependent platform", aStore:"Practical OT files and programs:", toFig:"Back to the body", a3d:"The 3D model is based on BodyParts3D, © The Database Center for Life Science, licensed CC BY 4.0. It was simplified, tendon colouring was added, rectus abdominis and latissimus dorsi were added schematically, and the peripheral nerves are drawn schematically along their anatomical course because they are missing from the source model. The model is an adult male; anatomy varies between people.", fail3d:"The 3D model could not be loaded, so the simple figure is shown.", lNerves:"Nerves", defT:"Definition", gTitle:"Daily challenge", gTitleS:"Mustaqil challenge", gSub:"Guess the highlighted muscle", gHow:"What is the muscle highlighted in yellow on the model? You have 5 guesses, and each wrong guess unlocks a hint. Rotate and zoom the model to look closely.", gLg:"Correct", gLy:"Close (same nerve or region)", gLr:"Far", gTry:"Guess", gOf:"of", gPh:"Type the muscle name…", gHints:"Hints", gH1:"Region", gH2:"Nerve", gH3:"Roots", gH4:"Function", gH5:"Well-known injury", gWin:"Well done! 👏", gLose:"Out of guesses", gAns:"Answer:", gShare:"Share your result", gShareT:"Guess the muscle on the 3D model at Mustaqil Anatomy & Injuries 👇", gPlayed:"Played", gWins:"Win rate", gStreak:"Streak", gBest:"Best streak", gNext:"Next challenge in", gSolved:"Solved", gSeeAns:"See answer", gPlay:"Play", gQ:"?", romShort:"Range of motion", mmtShort:"Muscle strength", gAxis:"Axis", gStat:"Stationary arm", gMov:"Moving arm", romWhat:"What is ROM?", romWhatT:"How far a joint moves, in degrees. You measure it with a goniometer: its axis sits on the joint, the stationary arm stays on the bone that does not move and the moving arm follows the bone that moves.", romHow:"Measuring in five steps:", romS1:"Place the patient in the listed position.", romS2:"Put the goniometer axis on the listed bony landmark.", romS3:"Line the stationary arm up with the proximal bone.", romS4:"Have the patient move to end range; the moving arm follows the distal bone.", romS5:"Read the angle and compare it with normal.", normal:"Normal", rs1:"Position:", rs2:"Axis on:", rs3:"Stationary arm along:", rs4:"Moving arm along:", rs5:"Normal:", mmtWhat:"What is MMT?", mmtWhatT:"A manual test of muscle strength, graded 0 to 5. Always start with the movement against gravity.", mq1:"Can they complete the full movement against gravity?", yes:"Yes", no:"No", mq1y:"Add resistance: holds full resistance = 5, moderate = 4, none = 3", mq1n:"Test with gravity eliminated (horizontal movement): full range = 2, contraction without movement = 1, no contraction = 0", mmtTap:"Tap a movement to see the test steps.", ms1:"Position:", ms2:"Ask them to:", ms3:"Stabilise the proximal segment so they cannot substitute another movement.", ms4:"If they complete the movement, resist at:", ms5:"Grade it using the scale above.", measTitle:"ROM & MMT", measSub:"Quick measurement reference", measCta:"Normal range for each movement with goniometer placement, plus muscle grades and how to test each muscle", measLead:"Tap a movement to see the position and goniometer placement.", mPos:"Position", mAxis:"Axis", mStat:"Stationary arm", mMov:"Moving arm", mmtScale:"Muscle strength grades", mmtList:"How to test each muscle", mmtSec:"Strength test (MMT)", mMove:"Movement", mRes:"Resistance", romSrc:"Normal values per AAOS (Norkin & White); they vary with age and between people.", actTitle:"Activity analysis", actSub:"What each activity needs from the body", actCta:"Pick an everyday activity to see the muscles, nerves and range of motion it needs, and the injuries that get in its way", actLead:"Pick an activity and its key muscles light up on the model.", actSteps:"Task steps", actRom:"Movement demands (ROM)", actGrip:"Prehension", actMus:"Key muscles", actMusNote:"highlighted in yellow on the model", actNv:"Nerves & roots", actOther:"Other components (client factors)", actInj:"Injuries that affect this activity", actAdapt:"Adaptations & assistive devices", actAff:"Everyday activities affected", actUse:"Activities that rely on this muscle", actN:"activities", fxT:"Functional impact", rxT:"Therapist's role (OT/PT)", pending:"pending review", isoM:"Show this muscle alone", share:"Share", download:"Download image", copyLink:"Copy link", copied:"Copied", close:"Close", cardMaking:"Preparing the card…", cardFail:"The card could not be prepared.", cardM:"Muscle", cardI:"Injury", cardN:"Nerve", dayM:"Muscle of the day", dayI:"Injury of the day", locShort:"Localize", locTitle:"Localize the lesion", locSub:"Root, plexus or peripheral nerve?", locCta:"Pick the signs and symptoms; the tool suggests the lesion level", locHow:"Select what you found on examination (weakness, sensation, reflexes, signs). The more findings, the sharper the result; results update instantly.", locEmpty:"Select one or more findings to see results.", locNone:"No clear pattern matches these findings. Try adding or removing some.", locFor:"Supported by:", locUnexp:"{n} finding(s) not explained by this option", locNext:"Also check:", locOpen:"Open page", locClear:"Clear all", locChosen:"selected", locRes:"Closest matches", locRed:"Red flags: possible cauda equina, needs immediate emergency referral.", locNote:"An educational aid for clinical reasoning. It does not replace a full examination, nerve conduction studies (NCS/EMG) or medical assessment.", cord:"Spinal cord", cordNote:"The spinal cord, where the nerve roots arise. See the Dermatomes layer for root levels.", lMus:"Muscles", lBones:"Skeleton", lPins:"Common injuries", reset:"Reset", showAll:"Show all", hideM:"Hide on the model (to see what is underneath)", loading:"Loading the 3D model…", hint3d:"Drag to rotate · pinch to zoom · tap a muscle, bone, nerve or a red injury marker", meshNote:"This muscle is on the model but has no detailed page in the tool. Open the region to see the muscles, nerves and injuries that are covered.", boneNote:"Part of the 3D model. Open the region to see its bones, muscles, nerves and injuries."}
 };
 let LANG = "ar";
 try { const sv = localStorage.getItem("anat_lang"); if (sv === "en" || sv === "ar") LANG = sv; } catch (e) {}
@@ -990,8 +1007,9 @@ function boot3D() {
     onProgress: f => { const b = $("#v3bar"); if (b) b.style.width = Math.round(f * 100) + "%"; },
     onFail: () => { USE3D = false; figMode(); const h = $("#fighint"); if (h) h.textContent = L.fail3d; },
     onReady: () => { V3READY = true; $("#v3load").remove(); $("#v3tools").hidden = false; syncTools(); paint3D(); render(false); $("#fighint").textContent = MODE === "derm" ? L.hintD : L.hint3d; },
-    onHover: h => figLabel(h ? hitLabel(h) : CUR_LBL),
+    onHover: h => figLabel(h && NAV[NAV.length - 1].t !== "game" ? hitLabel(h) : CUR_LBL),
     onPick: h => {
+      if (NAV[NAV.length - 1].t === "game") return;
       if (MODE === "derm") { if (h && h.derm && D.roots.some(r => r.id === h.derm)) { NAV = [{t: "dhome"}, {t: "root", id: h.derm}]; render(true); } return; }
       if (!h) return;
       if (h.pin) { NAV = [{t: "home"}, {t: "region", id: D.injuries[h.pin].rg[0]}, {t: "injury", id: h.pin}]; return render(true); }
@@ -1030,6 +1048,7 @@ function title(v) {
   if (v.t === "loc") return L.locTitle;
   if (v.t === "acts") return L.actTitle;
   if (v.t === "meas") return L.measTitle;
+  if (v.t === "game") return L.gTitle;
   if (v.t === "act") return actOf(v.id).n;
   if (v.t === "mesh") return v.name.replace(/^(Right|Left) /, "");
   if (v.t === "search") return L.search;
@@ -1180,6 +1199,105 @@ function vRoot(v) {
 function norm(s) { return String(s).toLowerCase().replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي"); }
 
 
+/* ================= DAILY CHALLENGE: GUESS THE MUSCLE ================= */
+const GAME_POOL = (() => {
+  const base = ["scm","trapezius","lev_scap","deltoid","supraspinatus","infraspinatus","teres_minor","subscapularis","lats","pec_major","pec_minor","serratus","rhomboids","biceps","brachialis","triceps","brachiorad","supinator","pron_teres","pron_quad","fcr","fcu","fds","fdp","fpl","ecrl","ecrb","edc","ecu","apl","epb","epl","eip","apb","fpb","opp_poll","add_poll","dor_inteross","rectus_abd","ext_oblique","iliopsoas","glut_max","glut_med","glut_min","tfl","add_longus","gracilis","rect_fem","vasti","biceps_fem","semiten","semimem","tib_ant","ehl","edl","fibularis","gastroc","soleus","tib_post"];
+  const a = base.slice(); let s = 2026;
+  const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+})();
+const GAME_MAX = 5;
+function gameDay() { const d = new Date(); const t = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()); return Math.floor((t - Date.UTC(2026, 11, 14)) / 864e5) + 1; }
+function gameAnswer(n) { const L0 = GAME_POOL.length; return GAME_POOL[(((n - 1) % L0) + L0) % L0]; }
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function gameState() { const n = gameDay(); return Object.assign({n, g: [], done: false, won: false}, lsGet("anat_game_" + n, {}), {n}); }
+function gameStats() { return lsGet("anat_game_stats", {played: 0, wins: 0, streak: 0, best: 0, last: 0}); }
+const mShort = k => D.muscles[k].n.split(" (")[0];
+function gameTile(guess, ans) {
+  if (guess === ans) return "g";
+  const a = D.muscles[ans], b = D.muscles[guess];
+  if (a.nv && a.nv === b.nv) return "y";
+  const ra = regionsOfMuscle(ans), rb = regionsOfMuscle(guess);
+  return ra.some(r => rb.includes(r)) ? "y" : "r";
+}
+const TILE = {g: "🟩", y: "🟨", r: "🟥"};
+function gameHints(ans) {
+  const m = D.muscles[ans], inj = (m.inj || [])[0];
+  return [
+    [L.gH1, regionsOfMuscle(ans).map(r => D.regions[r].ar).join("، ")],
+    [L.gH2, m.nv ? D.nerves[m.nv].en.split(" (")[0] : m.nt],
+    [L.gH3, m.r],
+    [L.gH4, m.ar],
+    [L.gH5, inj ? D.injuries[inj].en.split(" (")[0] : "—"],
+  ];
+}
+let GQ = "";
+function gameOpts(st) {
+  st = st || gameState(); const q = norm(GQ.trim());
+  const opts = q ? Object.keys(D.muscles).filter(k => !st.g.includes(k) && norm(D.muscles[k].n).includes(q)).slice(0, 7) : [];
+  return opts.map(k => `<button class="chip" data-guess="${k}"><span class="en">${esc(D.muscles[k].n)}</span></button>`).join("") + (q && !opts.length ? `<p class="empty">${L.sEmpty}</p>` : "");
+}
+function vGame() {
+  const st = gameState(), ans = gameAnswer(st.n), stats = gameStats();
+  HL = {sel: [], rel: [], mus: [ans]};
+  const hints = gameHints(ans), nh = st.done ? GAME_MAX : st.g.length;
+  const rows = st.g.map(k => `<div class="grow ${gameTile(k, ans)}"><span class="gt">${TILE[gameTile(k, ans)]}</span><span class="en">${esc(mShort(k))}</span></div>`).join("");
+  const hintHtml = nh ? `<div class="sec">${L.gHints}</div><div class="ghints">${hints.slice(0, nh).map(([h, t], i) => `<div class="gh"><b>${i + 1}. ${h}</b><span${i === 1 || i === 2 || i === 4 ? ' class="en" data-al' : ""}>${esc(t)}</span></div>`).join("")}</div>` : "";
+  let play = "";
+  if (!st.done) {
+    play = `<div class="gplay"><div class="gcount">${L.gTry} ${st.g.length + 1} ${L.gOf} ${GAME_MAX}</div>
+      <div class="search gsearch"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="gq" type="search" autocomplete="off" placeholder="${L.gPh}" value="${esc(GQ)}" dir="ltr"></div>
+      <div class="gopts" id="gopts">${gameOpts(st)}</div></div>`;
+  } else {
+    play = `<div class="gres ${st.won ? "win" : "lose"}"><b>${st.won ? L.gWin : L.gLose}</b>
+      <div class="gans">${L.gAns} <button class="chip" data-go="muscle:${ans}"><span class="en">${esc(D.muscles[ans].n)}</span></button></div>
+      <div class="gtiles">${st.g.map(k => TILE[gameTile(k, ans)]).join("")}</div>
+      <div class="chips" style="justify-content:center;margin-top:10px"><button class="btn" data-gshare style="margin:0">${I("share")} ${L.gShare}</button></div>
+      <div class="gstats"><span><b>${stats.played}</b>${L.gPlayed}</span><span><b>${stats.played ? Math.round(stats.wins / stats.played * 100) : 0}%</b>${L.gWins}</span><span><b>${stats.streak}</b>${L.gStreak}</span><span><b>${stats.best}</b>${L.gBest}</span></div>
+      <div class="gnext">${L.gNext} <b class="en" id="gcd">${gameCountdown()}</b></div></div>`;
+  }
+  return `<div class="ph"><div class="ico">${I("iso")}</div><div><h2>${L.gTitle} <span class="en">#${st.n}</span></h2><div class="sub">${L.gSub}</div></div></div>
+  ${st.done ? "" : `<p class="lead" style="margin-top:0">${L.gHow}</p><div class="glegend"><span>🟩 ${L.gLg}</span><span>🟨 ${L.gLy}</span><span>🟥 ${L.gLr}</span></div>`}
+  ${rows ? `<div class="gguesses">${rows}</div>` : ""}
+  ${play}
+  ${hintHtml}`;
+}
+function gameCountdown() { const d = new Date(), t = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) - d; const h = Math.floor(t / 36e5), m = Math.floor(t % 36e5 / 6e4), s = Math.floor(t % 6e4 / 1e3); return [h, m, s].map(x => String(x).padStart(2, "0")).join(":"); }
+setInterval(() => { const e = document.getElementById("gcd"); if (e) e.textContent = gameCountdown(); }, 1000);
+function gameGuess(k) {
+  const st = gameState(); if (st.done || st.g.includes(k)) return;
+  const ans = gameAnswer(st.n); st.g.push(k); GQ = "";
+  if (k === ans || st.g.length >= GAME_MAX) {
+    st.done = true; st.won = k === ans;
+    const s = gameStats(); s.played++; if (st.won) { s.wins++; s.streak = s.last === st.n - 1 ? s.streak + 1 : 1; s.best = Math.max(s.best, s.streak); } else s.streak = 0; s.last = st.n; lsSet("anat_game_stats", s);
+  }
+  lsSet("anat_game_" + st.n, {g: st.g, done: st.done, won: st.won});
+  render(false); updGameBar();
+  const inp = document.getElementById("gq"); if (inp && window.innerWidth > 860) inp.focus();
+}
+function gameShareText() {
+  const st = gameState(), ans = gameAnswer(st.n);
+  const url = location.origin + location.pathname + "#game";
+  return `${L.gTitleS} #${st.n}\n${st.g.map(k => TILE[gameTile(k, ans)]).join("")} (${st.won ? st.g.length : "X"}/${GAME_MAX})\n${L.gShareT}\n${url}`;
+}
+async function gameShare() {
+  const t = gameShareText();
+  try { if (navigator.share) { await navigator.share({text: t}); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(t); const b = document.querySelector("[data-gshare]"); if (b) { b.textContent = L.copied; } } catch (e) { prompt("", t); }
+}
+function openGame() {
+  if (MODE === "derm") { MODE = "regions"; syncSeg(); drawFig(); figMode(); }
+  if (V3READY) { if (LAYER !== "muscles") { LAYER = "muscles"; syncTools(); } V3D.showAll(); V3D.focusMuscle(gameAnswer(gameDay())); }
+  if (NAV[NAV.length - 1].t === "game") render(false); else go({t: "game"});
+  if (window.innerWidth <= 860) scrollPanel();
+}
+function updGameBar() {
+  const b = document.getElementById("gamebar"); if (!b) return; const st = gameState();
+  b.innerHTML = `<span class="gbi">${I("iso")}</span><span class="gbt"><b>${L.gTitle} <span class="en">#${st.n}</span></b><small>${L.gSub}</small></span><span class="gbs">${st.done ? (st.won ? "✓ " + L.gSolved : L.gSeeAns) : L.gPlay}</span>`;
+}
+
 /* ================= ROM & MMT ================= */
 let MTAB = "rom";
 const gonioSvg = () => `<svg class="gsvg" viewBox="0 0 300 120" aria-hidden="true"><line x1="40" y1="92" x2="280" y2="92" class="g1"/><line x1="40" y1="92" x2="196" y2="18" class="g2"/><path d="M96 92 A56 56 0 0 0 90 68" class="ga"/><circle cx="40" cy="92" r="11" class="gc"/><circle cx="40" cy="92" r="3" class="gd"/>
@@ -1268,14 +1386,14 @@ function vAbout() {
 }
 function render(scroll) {
   const v = NAV[NAV.length - 1];
-  const map = {meas: vMeas, acts: vActs, act: vAct, loc: vLoc, mesh: vMesh, home: vHome, region: vRegion, nerve: vNerve, injury: vInjury, tests: vTests, muscle: vMuscle, dhome: vDHome, root: vRoot, search: vSearch, about: vAbout};
+  const map = {game: vGame, meas: vMeas, acts: vActs, act: vAct, loc: vLoc, mesh: vMesh, home: vHome, region: vRegion, nerve: vNerve, injury: vInjury, tests: vTests, muscle: vMuscle, dhome: vDHome, root: vRoot, search: vSearch, about: vAbout};
   const html = map[v.t](v);
   $("#panel").innerHTML = `${NAV.length > 1 ? crumbs() : ""}${html}${window.innerWidth <= 860 && NAV.length > 1 ? `<div style="margin-top:16px"><button class="backbtn tofig" data-tofig>${L.toFig}</button></div>` : ""}`;
   if (v.t === "root") { ROOT = v.id; const r = D.roots.find(x => x.id === v.id); if (r.view !== VIEW) { VIEW = r.view; syncSeg(); if (V3READY) V3D.view(VIEW); } drawFig(); }
   else if (MODE === "derm" && v.t === "dhome") { ROOT = null; drawFig(); }
   paintFig();
-  const lbl = v.t === "act" ? actOf(v.id).n : v.t === "region" ? D.regions[v.id].ar : v.t === "nerve" ? D.nerves[v.id].en.split(" (")[0] : v.t === "injury" ? D.injuries[v.id].ar : v.t === "muscle" ? D.muscles[v.id].n.split(" (")[0] : v.t === "root" ? v.id : "";
-  CUR_LBL = lbl; figLabel(lbl); routeHash();
+  const lbl = v.t === "game" ? L.gTitle : v.t === "act" ? actOf(v.id).n : v.t === "region" ? D.regions[v.id].ar : v.t === "nerve" ? D.nerves[v.id].en.split(" (")[0] : v.t === "injury" ? D.injuries[v.id].ar : v.t === "muscle" ? D.muscles[v.id].n.split(" (")[0] : v.t === "root" ? v.id : "";
+  CUR_LBL = lbl; figLabel(lbl); routeHash(); updGameBar();
   if (v.t === "home") dailyShot();
   if (scroll && NAV.length > 1) scrollPanel();
 }
@@ -1435,7 +1553,7 @@ async function shareItem(t, id) {
 /* ================= DEEP LINKS ================= */
 function routeHash() {
   const v = NAV[NAV.length - 1]; let r = "";
-  if (["muscle", "nerve", "injury", "region", "root", "act"].includes(v.t)) r = v.t + "-" + v.id; else if (v.t === "loc" || v.t === "acts" || v.t === "meas") r = v.t;
+  if (["muscle", "nerve", "injury", "region", "root", "act"].includes(v.t)) r = v.t + "-" + v.id; else if (v.t === "loc" || v.t === "acts" || v.t === "meas" || v.t === "game") r = v.t;
   const h = [LANG === "en" ? "en" : "", r].filter(Boolean).join("/");
   try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {}
 }
@@ -1448,11 +1566,14 @@ function openFromHash() {
     if (p === "loc") { NAV = [{t: "home"}, {t: "loc"}]; return true; }
     if (p === "acts") { NAV = [{t: "home"}, {t: "acts"}]; return true; }
     if (p === "meas") { NAV = [{t: "home"}, {t: "meas"}]; return true; }
+    if (p === "game") { NAV = [{t: "home"}, {t: "game"}]; return true; }
     { const m2 = p.match(/^act-(.+)$/); if (m2 && D.acts.some(a => a.id === m2[1])) { NAV = [{t: "home"}, {t: "acts"}, {t: "act", id: m2[1]}]; return true; } }
   }
   return false;
 }
 
+document.addEventListener("input", e => { if (e.target && e.target.id === "gq") { GQ = e.target.value; const o = document.getElementById("gopts"); if (o) o.innerHTML = gameOpts(); } });
+document.addEventListener("keydown", e => { if (e.target && e.target.id === "gq" && e.key === "Enter") { const f = document.querySelector("#gopts [data-guess]"); if (f) { e.preventDefault(); gameGuess(f.dataset.guess); } } });
 window.addEventListener("hashchange", () => { if (typeof NAV !== "undefined" && openFromHash()) { render(true); } });
 /* ================= TOOL SHELL ================= */
 function startTool() {
@@ -1468,7 +1589,7 @@ function startTool() {
       <div class="v3d" id="v3d"><div class="v3load" id="v3load"><div class="bar"><i id="v3bar"></i></div><span id="v3msg"></span></div>
         <div class="v3tools" id="v3tools" hidden><span class="v3seg"><button data-l="muscles" class="on"></button><button data-l="bones"></button><button data-l="nerves"></button></span><button data-l="pins" class="pinon on"></button><button data-l="showall" hidden></button><button data-l="reset"></button></div></div>
       <svg id="fig" viewBox="0 0 400 820" role="img" aria-label="Human body"></svg></div>
-      <div class="figcap"><span class="fno">Fig. 1</span><span class="fighint" id="fighint"></span></div></section>
+      <div class="figcap"><span class="fno">Fig. 1</span><span class="fighint" id="fighint"></span></div><button class="gamebar" id="gamebar"></button></section>
     <section class="card panel" id="panel"></section>
   </main>`;
   applyLang(); openFromHash(); syncSeg(); drawFig(); render(false); boot3D();
@@ -1504,12 +1625,15 @@ function startTool() {
     }, 180);
   });
   $(".locbtn").onclick = () => { if (MODE === "derm") { MODE = "regions"; syncSeg(); drawFig(); figMode(); } if (NAV[NAV.length - 1].t !== "loc") go({t: "loc"}); };
+  $("#gamebar").onclick = openGame;
   $("#panel").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-back")) return back();
     if (b.hasAttribute("data-tofig")) return window.scrollTo({top: 0, behavior: "smooth"});
     if (b.dataset.nav) { NAV = NAV.slice(0, +b.dataset.nav + 1); return render(true); }
     if (b.dataset.tab) { const [rid, t] = b.dataset.tab.split(":"); RTAB[rid] = t; return render(false); }
+    if (b.dataset.guess) { return gameGuess(b.dataset.guess); }
+    if (b.hasAttribute("data-gshare")) { return gameShare(); }
     if (b.dataset.mtab) { MTAB = b.dataset.mtab; return render(false); }
     if (b.hasAttribute("data-acc")) { const c = b.parentElement; c.classList.toggle("open"); if (c.dataset.rg && c.classList.contains("open")) { HL = {sel: [c.dataset.rg], rel: []}; paintFig(); if (V3READY) V3D.focusRegion(c.dataset.rg); } return; }
     if (b.dataset.f) { const f = b.dataset.f; LOCSEL.has(f) ? LOCSEL.delete(f) : LOCSEL.add(f); const y = window.scrollY; render(false); window.scrollTo(0, y); return; }
@@ -1523,6 +1647,7 @@ function startTool() {
       const g = b.dataset.go, i = g.indexOf(":"), t = g.slice(0, i), rest = g.slice(i + 1);
       if (t === "tests") { const [from, open] = rest.split(":"); return go({t, from, open}); }
       if (t === "loc") { if (MODE === "derm") { MODE = "regions"; syncSeg(); drawFig(); figMode(); } return go({t: "loc"}); }
+      if (t === "game") return openGame();
       if (t === "meas") { if (MODE === "derm") { MODE = "regions"; syncSeg(); drawFig(); figMode(); } MTAB = rest === "mmt" ? "mmt" : "rom"; return go({t: "meas"}); }
       if (t === "acts" || t === "act") { if (MODE === "derm") { MODE = "regions"; syncSeg(); drawFig(); figMode(); } if (t === "act" && V3READY) { if (LAYER !== "muscles") { LAYER = "muscles"; syncTools(); } V3D.focusMuscles(actOf(rest).mus); } return go(t === "acts" ? {t} : {t, id: rest}); }
       if (MODE === "derm" && t !== "root") { MODE = "regions"; syncSeg(); drawFig(); figMode(); }
