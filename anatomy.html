@@ -1266,7 +1266,7 @@ function dailyCard() {
   return `<div class="daily"><div class="dl"><span>${isM ? L.dayM : L.dayI}</span><span class="dd">${dt}</span></div>
     <button class="dimg" data-go="${p.t}:${p.id}" aria-label="${esc(title)}"></button>
     <button class="dmain" data-go="${p.t}:${p.id}"><b class="en" data-al>${esc(title)}</b><span>${esc(String(sub).slice(0, 140))}${String(sub).length > 140 ? "…" : ""}</span></button>
-    ${(isM ? o.w : o.fx) ? `<div class="dfx"><b>${isM ? L.mWeak : L.fxT}</b><span>${esc(isM ? o.w : o.fx)}</span></div>` : ""}
+    ${(isM ? o.w : o.fx) ? `<div class="dfx"><b>${L.fxT}</b><span>${esc(isM ? o.w : o.fx)}</span></div>` : ""}
     <button class="chip" data-share="${p.t}:${p.id}">${I("share")} ${L.share}</button></div>`;
 }
 
@@ -1302,7 +1302,7 @@ async function makeCard(t, id) {
   x.direction = rtl ? "rtl" : "ltr";
   const sub = t === "injury" ? (LANG === "ar" ? o.ar : "") : t === "nerve" ? (LANG === "ar" ? o.ar : "") : "";
   if (sub) { x.fillStyle = "#E3F3F3"; x.font = `700 38px ${F}`; x.fillText(sub, X0, y + 30); y += 60; }
-  const blocks = t === "muscle" ? [[L.mRole, o.ar], [L.mWeak, o.w]] : t === "nerve" ? [[L.nDef, o.def], [L.nLes, o.lesions.map(l => l.sign).join(" · ")]] : [[L.fxT, o.fx], [L.iSigns, o.s.slice(0, 3).join(" · ")]];
+  const blocks = t === "muscle" ? [[L.fxT, o.w], [L.mRole, o.ar]] : t === "nerve" ? [[L.nDef, o.def], [L.nLes, o.lesions.map(l => l.sign).join(" · ")]] : [[L.fxT, o.fx], [L.iSigns, o.s.slice(0, 3).join(" · ")]];
   for (const [h, txt] of blocks) {
     if (y > H - 200) break;
     x.fillStyle = "#F2C14E"; x.font = `800 34px ${F}`; x.fillText(h, X0, y + 30); y += 48;
