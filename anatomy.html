@@ -12,7 +12,7 @@
 :root{
   --teal:#0B7575;--teal2:#095f5f;--light:#9CCBCB;--yel:#F2C14E;--yelsoft:#FDF3D6;
   --bg:#F2F7F7;--surface:#FFFFFF;--tint:#EAF4F4;--ink:#1F2D2D;--muted:#5d7676;--line:#D7E7E7;
-  --body:#DDEEEE;--bodyh:#C3E2E2;--bodys:#A9CFCF;--joint:#FFFFFF;--chipbg:#FFFFFF;--shadow:0 1px 2px rgba(11,60,60,.06),0 6px 20px rgba(11,60,60,.06);
+  --body:#D5E8E6;--bodyh:#BEDDDA;--bodys:#6FA29D;--joint:#FFFFFF;--chipbg:#FFFFFF;--shadow:0 1px 2px rgba(11,60,60,.06),0 6px 20px rgba(11,60,60,.06);
   --red:#B5473A;--redbg:#FBE9E6;
   color-scheme:light;
 }
@@ -68,6 +68,8 @@ main.layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.05fr
 .v3tools .pinon.on{background:#E2533F;border-color:#E2533F}
 .figlabel{z-index:4}
 .is3d #fig{display:none}.is2d .v3d{display:none}
+.dermon .v3seg,.dermon .pinon,.dermon [data-l=showall]{display:none!important}
+.rootgrid button[style]{border-bottom:5px solid var(--sw)}
 .locbtn{background:var(--surface);border:1px solid var(--teal);color:var(--teal);font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;white-space:nowrap}
 @media (prefers-color-scheme:dark){.locbtn{color:var(--light);border-color:var(--light)}}
 .locg{border:1px solid var(--line);border-radius:14px;padding:4px 12px;margin-bottom:8px;background:var(--surface)}
@@ -82,6 +84,8 @@ main.layout{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,1.05fr
 .lrow{font-size:13px;margin-top:6px;line-height:1.9}.lrow .k{font-weight:800;color:var(--muted)}
 .daily{background:var(--yelsoft);border:1px solid var(--yel);border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .daily .dl{font-size:12.5px;font-weight:800;color:#7a5a00}
+.daily .dfx{border-top:1px dashed var(--line2);padding:8px 0 10px;font-size:14.5px;line-height:1.7}.daily .dfx b{display:block;font-size:12.5px;color:var(--teal)}
+@media (prefers-color-scheme:dark){.daily .dfx b{color:var(--light)}}
 .daily .dimg{display:none;width:100%;margin:8px 0 6px;border-radius:12px;overflow:hidden;background:#EAF4F4;aspect-ratio:12/7;max-height:230px;padding:0;background:#F1EFE8}.daily .dimg.ok{display:block}.daily .dimg img{width:100%;height:100%;object-fit:cover;display:block}
 @media (prefers-color-scheme:dark){.daily .dl{color:var(--yel)}}
 .daily .dmain{display:block;width:100%;text-align:start;padding:4px 0 8px}.daily .dmain b{display:block;font-size:18px}.daily .dmain span{display:block;font-size:14px;color:var(--muted)}
@@ -213,7 +217,7 @@ footer b{font-family:Kufam,Almarai,sans-serif;color:var(--teal)}
 .btn{background:var(--teal);color:#fff;font-weight:700;padding:11px 18px;border-radius:12px;margin-top:14px}
 .btn.ghost{background:var(--tint);color:var(--teal)}
 /* ===== hand-finished layer: paper, hairlines, line icons ===== */
-:root{--bg:#F4F2EC;--surface:#FFFEFA;--tint:#E8F0EE;--ink:#15302F;--muted:#5C6E6B;--line:#E0DCD0;--line2:#CBC6B6;--grid:rgba(11,117,117,.045);--chipbg:#FFFEFA;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--bg:#F4F2EC;--surface:#FFFEFA;--tint:#E3EEEB;--ink:#102827;--muted:#465956;--line:#D3CEC0;--line2:#B5AF9D;--grid:rgba(11,117,117,.045);--chipbg:#FFFEFA;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--bg:#0F1A19;--surface:#152322;--tint:#1B2E2C;--line:#273B39;--line2:#35504D;--grid:rgba(156,203,203,.04);--chipbg:#172726}}
 body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
 .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
@@ -380,7 +384,7 @@ V.init = async function (host, opts) {
   V.onPick = opts.onPick; V.onHover = opts.onHover;
   setupPointer(renderer.domElement);
   V.paint(state);
-  (function loop() { requestAnimationFrame(loop); if (controls.update() || needs || fly) { stepFly(); renderer.render(scene, camera); needs = false; } })();
+  (function loop() { requestAnimationFrame(loop); if (controls.update() || needs || fly) { stepFly(); if (state.derm) updDermLabels(); renderer.render(scene, camera); needs = false; } })();
   opts.onReady && opts.onReady();
 };
 
@@ -505,15 +509,110 @@ function baseColors() {
   }
 }
 
+// ---- dermatome atlas: classify every surface vertex to a spinal root (approximate standard dermatome map, anatomical position)
+const DROOTS = ['C2','C3','C4','C5','C6','C7','C8','T1','T2','T4','T6','T8','T10','T12','L1','L2','L3','L4','L5','S1','S2','S3','S4-5'];
+const DCOL = { C2:'#2E4FA8', C3:'#9DC0F5', C4:'#1F3C7A', C5:'#18A9A6', C6:'#A6EBDD', C7:'#0B6158', C8:'#86D68B', T1:'#277A3B', T2:'#FCEB9C', T4:'#D39B00', T6:'#F6D74E', T8:'#9C7000', T10:'#FFE8B3', T12:'#C27C1E',
+  L1:'#FFC18A', L2:'#D24E1F', L3:'#FAD1B5', L4:'#9C3220', L5:'#F2875A', S1:'#7444B3', S2:'#D2BCF2', S3:'#4F2F86', 'S4-5':'#EBDDFB' };
+const DRGB = {}; for (const k in DCOL) { const c = new THREE.Color(DCOL[k]); DRGB[k] = [c.r, c.g, c.b]; }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
+function dermOf(x, y, z) {
+  const ax = Math.abs(x);
+  // head & face
+  if (y > 1.5) { if (z > 0.0 && y < 1.66) return null; return y > 1.555 ? 'C2' : (z > 0.02 ? 'C3' : 'C2'); }
+  // upper limb
+  const armB = y > 1.2 ? 0.175 : y > 0.95 ? 0.168 : 0.19;
+  if (ax > armB && y > 0.69 && y < 1.44) {
+    const cx = y > 1.11 ? lerp(0.22, 0.185, (y - 1.11) / 0.32) : y > 0.88 ? lerp(0.25, 0.22, (y - 0.88) / 0.23) : 0.262;
+    const lat = ax - cx;
+    if (y > 1.38) return 'C4';
+    if (y > 1.11) return lat > -0.004 ? 'C5' : (y > 1.28 ? 'T2' : 'T1');
+    if (y > 0.885) { if (lat > 0.004) return 'C6'; if (z < -0.012 && lat > -0.01) return 'C7'; return y > 1.04 ? 'T1' : 'C8'; }
+    const u = (ax - 0.215) / 0.115; return u > 0.64 ? 'C6' : u > 0.38 ? 'C7' : 'C8';
+  }
+  // lower limb
+  if (y < 0.85 && ax > 0.004) {
+    if (y < 0.075) { // foot
+      if (z < -0.03) return 'S1';
+      if (ax > 0.142) return 'S1';
+      if (y < 0.012 && ax > 0.11) return 'S1';
+      if (ax < 0.093 && z < 0.07) return 'L4';
+      return 'L5';
+    }
+    const cx = y > 0.46 ? lerp(0.085, 0.12, (y - 0.46) / 0.39) : lerp(0.07, 0.08, (y - 0.08) / 0.38), cz = -0.015;
+    const ang = Math.atan2(z - cz, ax - cx) * 180 / Math.PI; // 0 lateral, 90 anterior, ±180 medial, -90 posterior
+    if (y > 0.46) { const t = (0.85 - y) / 0.39;
+      if (ang < -45 && ang > -150) return 'S2';
+      if (t < 0.13) return 'L1';
+      if (Math.abs(ang) > 135) return t < 0.4 ? 'L2' : 'L3';
+      return t < 0.55 ? 'L2' : 'L3'; }
+    if (y > 0.4 && ang > 20 && ang < 160) return 'L3';
+    if (ang > 80 || ang < -155) return 'L4';
+    if (ang > -35) return 'L5';
+    return ang > -95 ? 'S1' : 'S2';
+  }
+  // trunk & neck: oblique bands, higher at the back than at the front
+  const tf = clamp((z + 0.05) / 0.11, 0, 1);
+  const F = [1.47, 1.40, 1.33, 1.275, 1.215, 1.12, 1.01, 0.935, 0.84], B = [1.51, 1.445, 1.40, 1.345, 1.29, 1.23, 1.18, 1.13, 1.07];
+  const N = ['C3', 'C4', 'T2', 'T4', 'T6', 'T8', 'T10', 'T12', 'L1'];
+  for (let i = 0; i < N.length; i++) if (y > lerp(B[i], F[i], tf)) return N[i];
+  if (tf > 0.5) return 'L1';
+  // buttock & perineum
+  const d = Math.hypot(ax, y - 0.86);
+  if (d < 0.035) return 'S4-5'; if (d < 0.075) return 'S3'; if (y < 0.94) return 'S2';
+  return y > 1.0 ? 'L1' : 'L2';
+}
+
+const DLAB = [ // [root, x, y, z, side]  right side of the body (x<0), labels shown on the side that faces the camera
+  ['C3', 0, 1.49, 0.07, 'f'], ['C4', -0.11, 1.42, 0.08, 'f'], ['C5', -0.225, 1.25, 0.05, 'f'], ['T1', -0.2, 1.08, 0.06, 'f'], ['C6', -0.27, 0.99, 0.06, 'f'], ['C8', -0.225, 0.87, 0.07, 'f'], ['C7', -0.28, 0.76, 0.11, 'f'],
+  ['T2', 0, 1.375, 0.12, 'f'], ['T4', -0.075, 1.3, 0.14, 'f'], ['T6', 0, 1.245, 0.14, 'f'], ['T8', -0.06, 1.165, 0.14, 'f'], ['T10', 0, 1.065, 0.14, 'f'], ['T12', -0.06, 0.975, 0.13, 'f'], ['L1', -0.1, 0.885, 0.1, 'f'],
+  ['L2', -0.115, 0.72, 0.09, 'f'], ['L3', -0.075, 0.53, 0.08, 'f'], ['L4', 0.05, 0.24, 0.05, 'f'], ['L5', -0.11, 0.24, 0.05, 'f'], ['S1', 0.155, 0.04, 0.06, 'f'],
+  ['C2', 0, 1.62, -0.14, 'b'], ['C3', 0, 1.515, -0.1, 'b'], ['T2', 0, 1.42, -0.12, 'b'], ['T6', 0, 1.31, -0.13, 'b'], ['T10', 0, 1.2, -0.12, 'b'], ['L1', 0, 1.095, -0.12, 'b'],
+  ['S2', -0.1, 0.65, -0.1, 'b'], ['S1', -0.12, 0.25, -0.09, 'b'], ['S3', -0.06, 0.9, -0.13, 'b'], ['S4-5', 0, 0.855, -0.13, 'b'] ];
+const dLabels = [];
+function labelTex(t, col) {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x = c.getContext('2d');
+  x.fillStyle = 'rgba(255,254,250,.94)'; x.strokeStyle = '#15302F'; x.lineWidth = 3; x.beginPath(); x.roundRect(6, 10, 116, 44, 8); x.fill(); x.stroke();
+  x.fillStyle = col; x.fillRect(14, 22, 14, 20); x.strokeRect(14, 22, 14, 20);
+  x.fillStyle = '#15302F'; x.font = 'bold 30px Arial'; x.textBaseline = 'middle'; x.fillText(t, 36, 33);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+}
+function buildDermLabels() {
+  if (dLabels.length) return;
+  for (const [id, x, y, z, sd] of DLAB) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex(id, DCOL[id]), depthTest: false, transparent: true, sizeAttenuation: false })); s.position.set(x, y, z); s.scale.set(0.036, 0.018, 1); s.center.set(0.5, 0.5); s.renderOrder = 40; s.userData = { dlab: id, side: sd }; s.visible = false; scene.add(s); dLabels.push(s); }
+}
+function updDermLabels() {
+  const on = !!state.derm, front = camera.position.z - controls.target.z > 0;
+  for (const s of dLabels) s.visible = on && (s.userData.side === 'f') === front && (!state.droot || state.droot === s.userData.dlab);
+}
+let DERMV = null;
+function dermIndex() {
+  if (DERMV) return DERMV; DERMV = {};
+  for (const k of ['m', 'b', 't']) { const g = groups[k]; if (!g) continue; const pos = g.geometry.attributes.position.array, n = pos.length / 3, a = new Array(n);
+    for (let v = 0; v < n; v++) a[v] = dermOf(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]);
+    const ed = new Uint8Array(n), ix = g.userData.idx0; for (let t = 0; t < ix.length; t += 3) { const p0 = ix[t], p1 = ix[t + 1], p2 = ix[t + 2]; if (a[p0] !== a[p1] || a[p1] !== a[p2]) { ed[p0] = ed[p1] = ed[p2] = 1; } }
+    DERMV[k] = a; DERMV[k + 'e'] = ed; }
+  return DERMV;
+}
+V.dermColors = () => DCOL;
+
 V.paint = function (st) {
   state = Object.assign(state, st || {});
   if (!PARTS.length) return;
   const sel = new Set(state.sel || []), rel = new Set(state.rel || []), mus = new Set(state.mus || []);
   const breg = new Set(state.breg || []), bre = state.bre ? new RegExp(state.bre, 'i') : null;
   const any = sel.size || rel.size || mus.size || breg.size || bre || state.mesh != null;
+  const DM = state.derm ? dermIndex() : null, droot = state.droot || null;
   for (const k of ['m', 'b', 't']) {
     const g = groups[k]; if (!g) continue;
     const col = g.geometry.attributes.color.array, base = g.userData.base;
+    if (DM) { const dm = DM[k], de = DM[k + 'e'], n = dm.length;
+      for (let v = 0; v < n; v++) { const r0 = base[v * 3], g0 = base[v * 3 + 1], b0 = base[v * 3 + 2], l = (r0 + g0 + b0) / 3, id = dm[v];
+        if (!id) { const q = 0.78 + l * 0.2; col[v * 3] = q; col[v * 3 + 1] = q; col[v * 3 + 2] = q * 0.98; continue; }
+        const c = DRGB[id], sh = 0.86 + (l - 0.5) * 0.35; let r = c[0] * sh, gg = c[1] * sh, b = c[2] * sh;
+        if (droot && id !== droot) { const m = (r + gg + b) / 3; r = m * 0.55 + 0.42; gg = m * 0.55 + 0.42; b = m * 0.55 + 0.41; }
+        if (de[v] && (!droot || id === droot)) { r *= 0.3; gg *= 0.3; b *= 0.3; }
+        col[v * 3] = Math.min(1, r); col[v * 3 + 1] = Math.min(1, gg); col[v * 3 + 2] = Math.min(1, b); }
+      g.geometry.attributes.color.needsUpdate = true; continue; }
     for (const p of g.userData.list) {
       let mode = 0;
       if (state.mesh === p.i || (p.mid && mus.has(p.mid)) || (p.kind === 'b' && (breg.has(p.reg) || (bre && p.side !== 'L' && bre.test(p.name))))) mode = 3;
@@ -532,6 +631,8 @@ V.paint = function (st) {
     g.geometry.attributes.color.needsUpdate = true;
   }
   const L = state.layer;
+  if (state.derm) buildDermLabels(); updDermLabels();
+  if (state.derm) { if (groups.m) { groups.m.visible = true; const mm = groups.m.material; if (mm.transparent) { mm.transparent = false; mm.opacity = 1; mm.depthWrite = true; mm.needsUpdate = true; } } if (groups.t) groups.t.visible = true; if (groups.b) groups.b.visible = true; for (const m of nerveMeshes) m.visible = false; if (ghost) ghost.visible = false; for (const s2 of pinSprites.concat(jointSprites)) s2.visible = false; needs = true; return; }
   if (groups.m) { const mm = groups.m.material; const ghostM = L === 'nerves'; groups.m.visible = L !== 'bones';
     if (mm.transparent !== ghostM) { mm.transparent = ghostM; mm.opacity = ghostM ? 0.13 : 1; mm.depthWrite = !ghostM; mm.needsUpdate = true; } }
   if (groups.b) groups.b.visible = true;
@@ -565,14 +666,14 @@ V.snapshot = function (o, w, h) {
   try {
     renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     V._instant = true;
-    const base = { sel: [], rel: [], mus: [], breg: [], bre: null, mesh: null, nerve: null, layer: 'muscles', pins: false };
+    const base = { derm: false, droot: null, sel: [], rel: [], mus: [], breg: [], bre: null, mesh: null, nerve: null, layer: 'muscles', pins: false };
     if (o.muscle) { V.isolate(o.muscle); V.paint(Object.assign(base, { mus: [o.muscle] })); }
     else if (o.mus) { V.isolateMany(o.mus); V.paint(Object.assign(base, { mus: o.mus })); }
     else if (o.bones) { V.showAll(); V.paint(Object.assign(base, { bre: o.bones, layer: 'bones' })); if (['knee', 'ankle', 'wrist', 'elbow'].includes(o.region)) V.focusRegion(o.region); else { const re = new RegExp(o.bones, 'i'); focusOn(p => p.kind === 'b' && p.side !== 'L' && re.test(p.name), false, false); } }
     else if (o.bone) { V.showAll(); V.paint(Object.assign(base, { breg: o.bone, layer: 'bones' })); V.focusRegion(o.bone[0]); }
     else if (o.nerve) { V.showAll(); V.paint(Object.assign(base, { nerve: o.nerve, layer: o.region ? 'muscles' : 'nerves' })); if (o.region) V.focusRegion(o.region); else V.focusNerve(o.nerve); }
     else if (o.region) { V.showAll(); V.paint(Object.assign(base, { sel: [o.region] })); V.focusRegion(o.region); }
-    for (const sp2 of pinSprites.concat(jointSprites)) sp2.visible = false; if (ghost) ghost.visible = false;
+    for (const sp2 of pinSprites.concat(jointSprites, dLabels)) sp2.visible = false; if (ghost) ghost.visible = false;
     if (o.zoom) { const d = camera.position.clone().sub(controls.target); camera.position.copy(controls.target).add(d.multiplyScalar(o.zoom)); }
     const bg0 = scene.background; scene.background = new THREE.Color(0xF1EFE8);
     controls.update(); renderer.render(scene, camera); url = renderer.domElement.toDataURL('image/jpeg', 0.9); scene.background = bg0;
@@ -629,6 +730,7 @@ function partOf(g, face) { const list = g.userData.list; let lo = 0, hi = list.l
 function pick(ev, el) {
   const r = el.getBoundingClientRect(); ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  if (state.derm) { const hd = ray.intersectObjects(['m', 't', 'b'].map(k => groups[k]).filter(Boolean), false); if (!hd.length) return null; const q = hd[0].point; return { derm: dermOf(q.x, q.y, q.z) }; }
   const sprites = (state.pins ? pinSprites : jointSprites);
   const hs = ray.intersectObjects(sprites, false);
   const nv = nerveMeshes.filter(m => m.visible);
@@ -668,7 +770,7 @@ const app = $("#app");
 const I18N = {
 ar: {title:"مستقل التشريح والإصابات", hs:"المناطق · الأعصاب · العضلات · الإصابات · الاختبارات", langBtn:"English", about:"عن الأداة", brand:"منصة مستقل", tagline:"نحو أخصائي مستقل",
  lic:'أداة مجانية · <a href="https://otindependent.zid.store" style="color:inherit" dir="ltr">otindependent.zid.store</a><br><span dir="ltr">Instagram @ot_ind · X @ot_indp · TikTok @ot_indp</span>',
- regions:"المناطق", front:"أمامي", backV:"خلفي", ph:"ابحث: عصب، إصابة، عضلة، اختبار…", hint:"اضغط على أي منطقة أو مفصل", hintD:"اضغط على النقاط الصفراء",
+ regions:"المناطق", front:"أمامي", backV:"خلفي", ph:"ابحث: عصب، إصابة، عضلة، اختبار…", hint:"اضغط على أي منطقة أو مفصل", hintD:"كل لون = جذر عصبي · اضغط على أي مكان في الجسم عشان تفتح الجذر",
  tests:"الاختبارات", search:"البحث", back:"→ رجوع", chev:"‹", emerg:"حالة طارئة", clin:"الاختبارات السريرية", clinSub:"طريقة الإجراء والنتيجة الإيجابية لكل اختبار",
  w1:"اضغط على أي منطقة في المجسم", w2:"أو اختر من القائمة، أو ابحث عن عصب أو إصابة أو اختبار.",
  st1:"اختر منطقة: تطلع لك الأعصاب والعضلات والعظام والإصابات.", st2:"اضغط على عصب أو عضلة: تشوف التعريف، وتحته أبرز الإصابات وش تسبب (مثل Wrist drop).", st3:"افتح إصابة، ومنها أيقونة <b>الاختبارات السريرية</b>.",
@@ -686,7 +788,7 @@ ar: {title:"مستقل التشريح والإصابات", hs:"المناطق ·
  aRefs:"المصادر والمراجع", aEdu:"المحتوى مُعدّ لأغراض تعليمية ومساندة، ويُراجع مع المصادر الأصلية وسياسات المنشأة.", aFrom:"من منصة مستقل", aStore:"ملفات وبرامج عملية للعلاج الوظيفي:", toFig:"رجوع للمجسم", a3d:"المجسم ثلاثي الأبعاد مبني على BodyParts3D، © The Database Center for Life Science، برخصة CC BY 4.0، مع تبسيط المجسم وتلوين الأوتار، وإضافة تخطيطية لعضلتي Rectus abdominis و Latissimus dorsi. الأعصاب الطرفية مرسومة بشكل تخطيطي على مسارها التشريحي لأنها غير موجودة في المجسم الأصلي. المجسم لذكر بالغ، والتشريح يختلف بين الناس.", fail3d:"تعذّر تحميل المجسم ثلاثي الأبعاد، فعرضنا المجسم المبسّط.", lNerves:"الأعصاب", fxT:"الأثر الوظيفي", rxT:"دور المعالج (OT/PT)", pending:"بانتظار المراجعة", isoM:"عرض العضلة لوحدها", share:"مشاركة", download:"تحميل الصورة", copyLink:"نسخ الرابط", copied:"تم النسخ", close:"إغلاق", cardMaking:"جاري تجهيز البطاقة…", cardFail:"تعذّر تجهيز البطاقة.", cardM:"عضلة", cardI:"إصابة", cardN:"عصب", dayM:"عضلة اليوم", dayI:"إصابة اليوم", locShort:"حدّد الإصابة", locTitle:"حدّد مستوى الإصابة", locSub:"جذر، ضفيرة، أو عصب طرفي؟", locCta:"اختر الأعراض والعلامات، والأداة تقترح مستوى الإصابة", locHow:"اختر اللي لقيته في الفحص (ضعف، إحساس، Reflexes، علامات). كل ما زادت العلامات صارت النتيجة أدق، والنتائج تتحدث مباشرة.", locEmpty:"اختر علامة أو أكثر عشان تطلع النتائج.", locNone:"ما فيه نمط واضح يطابق هالعلامات. جرّب تضيف أو تشيل علامات.", locFor:"يدعمها:", locUnexp:"{n} علامة ما يفسرها هالاحتمال", locNext:"افحص كمان:", locOpen:"افتح الصفحة", locClear:"مسح الكل", locChosen:"علامة مختارة", locRes:"الاحتمالات الأقرب", locRed:"علامات خطر (Red flags): احتمال Cauda equina، تحتاج تحويل فوري للطوارئ.", locNote:"أداة تعليمية تساعد على التفكير السريري، وما تغني عن الفحص الكامل وتخطيط الأعصاب (NCS/EMG) وتقييم الطبيب.", cord:"Spinal cord", cordNote:"الحبل الشوكي، ومنه تطلع جذور الأعصاب. شوف طبقة Dermatomes عشان مستويات الجذور.", lMus:"العضلات", lBones:"العظام", lPins:"الإصابات الشائعة", reset:"إعادة الضبط", showAll:"إظهار الكل", hideM:"إخفاء من المجسم (عشان تشوف اللي تحتها)", loading:"جاري تحميل المجسم ثلاثي الأبعاد…", hint3d:"اسحب للتدوير · قرّب بإصبعين · اضغط على عضلة أو عظمة أو عصب أو علامة الإصابة الحمراء", meshNote:"هذي العضلة موجودة في المجسم، وما لها صفحة شرح مفصلة في الأداة. افتح المنطقة عشان تشوف العضلات والأعصاب والإصابات المشروحة.", boneNote:"جزء من المجسم ثلاثي الأبعاد. افتح المنطقة عشان تشوف العظام والعضلات والأعصاب والإصابات."},
 en: {title:"Anatomy & Injuries", hs:"Regions · Nerves · Muscles · Injuries · Tests", langBtn:"عربي", about:"About", brand:"otindependent platform", tagline:"Toward the independent therapist",
  lic:'Free tool · <a href="https://otindependent.zid.store" style="color:inherit">otindependent.zid.store</a><br>Instagram @ot_ind · X @ot_indp · TikTok @ot_indp',
- regions:"Regions", front:"Front", backV:"Back", ph:"Search: nerve, injury, muscle, test…", hint:"Tap any region or joint", hintD:"Tap the yellow points",
+ regions:"Regions", front:"Front", backV:"Back", ph:"Search: nerve, injury, muscle, test…", hint:"Tap any region or joint", hintD:"Each colour = one spinal root · tap anywhere on the body to open it",
  tests:"Tests", search:"Search", back:"← Back", chev:"›", emerg:"Emergency", clin:"Clinical tests", clinSub:"How to perform each test and what a positive result means",
  w1:"Tap any region on the body", w2:"Or pick from the list, or search for a nerve, injury or test.",
  st1:"Pick a region: see its nerves, muscles, bones and injuries.", st2:"Tap a nerve or muscle: see its definition, then its main injuries and what they cause (e.g. wrist drop).", st3:"Open an injury, then the <b>Clinical tests</b> button.",
@@ -809,8 +911,8 @@ function drawFig() {
 }
 let HL = {sel: [], rel: []};
 let USE3D = false, V3READY = false, LAYER = "muscles", PINS = true;
-function paint3D() { if (V3READY && window.V3D) V3D.paint({sel: HL.sel || [], rel: HL.rel || [], mus: HL.mus || [], mesh: HL.mesh == null ? null : HL.mesh, nerve: HL.nerve || null, layer: LAYER, pins: PINS}); }
-function figMode() { const c = $("#figcard"); if (!c) return; const three = USE3D && MODE !== "derm"; c.classList.toggle("is3d", three); c.classList.toggle("is2d", !three); }
+function paint3D() { if (V3READY && window.V3D) V3D.paint({derm: MODE === "derm", droot: MODE === "derm" ? ROOT : null, sel: HL.sel || [], rel: HL.rel || [], mus: HL.mus || [], mesh: HL.mesh == null ? null : HL.mesh, nerve: HL.nerve || null, layer: LAYER, pins: PINS}); }
+function figMode() { const c = $("#figcard"); if (!c) return; const three = USE3D; c.classList.toggle("is3d", three); c.classList.toggle("is2d", !three); c.classList.toggle("dermon", MODE === "derm"); if (V3READY && MODE === "derm") { V3D.showAll(); } paint3D(); }
 function paintFig() {
   paint3D();
   document.querySelectorAll("#fig [data-r]").forEach(el => {
@@ -851,7 +953,8 @@ function boot3D() {
     onReady: () => { V3READY = true; $("#v3load").remove(); $("#v3tools").hidden = false; syncTools(); paint3D(); render(false); $("#fighint").textContent = MODE === "derm" ? L.hintD : L.hint3d; },
     onHover: h => figLabel(h ? hitLabel(h) : CUR_LBL),
     onPick: h => {
-      if (!h || MODE === "derm") return;
+      if (MODE === "derm") { if (h && h.derm && D.roots.some(r => r.id === h.derm)) { NAV = [{t: "dhome"}, {t: "root", id: h.derm}]; render(true); } return; }
+      if (!h) return;
       if (h.pin) { NAV = [{t: "home"}, {t: "region", id: D.injuries[h.pin].rg[0]}, {t: "injury", id: h.pin}]; return render(true); }
       if (h.nerve) { if (D.nerves[h.nerve]) { NAV = [{t: "home"}, {t: "nerve", id: h.nerve}]; return render(true); } NAV = [{t: "home"}, {t: "mesh", part: null, name: L.cord, kind: "n", reg: "thorax"}]; return render(true); }
       if (h.joint) { NAV = [{t: "home"}, {t: "region", id: h.joint}]; return render(true); }
@@ -863,6 +966,7 @@ function boot3D() {
   setTimeout(() => { if (!window.V3D) { USE3D = false; figMode(); } }, 15000);
 }
 function hitLabel(h) {
+  if (h.derm !== undefined) return h.derm ? h.derm + " · Dermatome" : (LANG === "ar" ? "الوجه: Trigeminal (CN V)" : "Face: Trigeminal (CN V)");
   if (h.pin) return D.injuries[h.pin].en.split(" (")[0];
   if (h.joint) return D.regions[h.joint].ar;
   if (h.nerve) return D.nerves[h.nerve] ? D.nerves[h.nerve].en.split(" (")[0] : L.cord;
@@ -1007,19 +1111,19 @@ function vMesh(v) {
   ${r ? `<div class="sec">${L.regions}</div><div class="chips">${regionChip(v.reg)}</div>` : ""}`;
 }
 function vDHome() {
-  HL = {sel: [], rel: []};
+  HL = {sel: [], rel: []}; const DC = V3READY && V3D.dermColors ? V3D.dermColors() : {};
   return `<div class="ph"><div class="ico">${ico.root}</div><div><h2>Dermatomes & Myotomes</h2><div class="sub">${L.dSub}</div></div></div>
   <p class="lead">${L.dLead}</p>
-  <div class="rootgrid">${D.roots.map(r => `<button data-root="${r.id}">${r.id}</button>`).join("")}</div>
+  <div class="rootgrid">${D.roots.map(r => `<button data-root="${r.id}"${DC[r.id] ? ` style="--sw:${DC[r.id]}"` : ""}>${r.id}</button>`).join("")}</div>
   <div class="sec">${L.dKey}</div>
   <div class="list">${D.roots.filter(r => /⭑/.test(r.myo)).map(r => item("root:" + r.id, `<span class="en">${r.id}</span>`, esc(r.myo.replace(/ ⭑.*$/, "")))).join("")}</div>
   <div class="sec">Reflexes</div>
   <ul class="pts">${D.roots.filter(r => r.reflex).map(r => `<li><span class="en">${esc(r.reflex)}</span></li>`).join("")}</ul>`;
 }
 function vRoot(v) {
-  const r = D.roots.find(x => x.id === v.id);
+  const r = D.roots.find(x => x.id === v.id); const DC = V3READY && V3D.dermColors ? V3D.dermColors() : {};
   return `<div class="ph"><div class="ico">${ico.root}</div><div><h2 class="en" data-al>${esc(r.id)}</h2><div class="sub">${L.rRoot} · ${r.view === "back" ? L.rBack : L.rFront}</div></div></div>
-  <div class="rootgrid" style="margin:10px 0 6px">${D.roots.map(x => `<button data-root="${x.id}" class="${x.id === r.id ? "on" : ""}">${x.id}</button>`).join("")}</div>
+  <div class="rootgrid" style="margin:10px 0 6px">${D.roots.map(x => `<button data-root="${x.id}" class="${x.id === r.id ? "on" : ""}"${DC[x.id] ? ` style="--sw:${DC[x.id]}"` : ""}>${x.id}</button>`).join("")}</div>
   <div class="sec">Dermatome</div>
   <div class="kv"><span class="k">${L.rPoint}</span><span>${esc(r.point)}</span><span class="k">${L.rArea}</span><span>${esc(r.area)}</span></div>
   <div class="sec">Myotome</div><div class="box">${esc(r.myo)}</div>
@@ -1066,7 +1170,7 @@ function render(scroll) {
   const map = {loc: vLoc, mesh: vMesh, home: vHome, region: vRegion, nerve: vNerve, injury: vInjury, tests: vTests, muscle: vMuscle, dhome: vDHome, root: vRoot, search: vSearch, about: vAbout};
   const html = map[v.t](v);
   $("#panel").innerHTML = `${NAV.length > 1 ? crumbs() : ""}${html}${window.innerWidth <= 860 && NAV.length > 1 ? `<div style="margin-top:16px"><button class="backbtn tofig" data-tofig>${L.toFig}</button></div>` : ""}`;
-  if (v.t === "root") { ROOT = v.id; const r = D.roots.find(x => x.id === v.id); if (r.view !== VIEW) { VIEW = r.view; syncSeg(); } drawFig(); }
+  if (v.t === "root") { ROOT = v.id; const r = D.roots.find(x => x.id === v.id); if (r.view !== VIEW) { VIEW = r.view; syncSeg(); if (V3READY) V3D.view(VIEW); } drawFig(); }
   else if (MODE === "derm" && v.t === "dhome") { ROOT = null; drawFig(); }
   paintFig();
   const lbl = v.t === "region" ? D.regions[v.id].ar : v.t === "nerve" ? D.nerves[v.id].en.split(" (")[0] : v.t === "injury" ? D.injuries[v.id].ar : v.t === "muscle" ? D.muscles[v.id].n.split(" (")[0] : v.t === "root" ? v.id : "";
@@ -1161,6 +1265,7 @@ function dailyCard() {
   return `<div class="daily"><div class="dl"><span>${isM ? L.dayM : L.dayI}</span><span class="dd">${dt}</span></div>
     <button class="dimg" data-go="${p.t}:${p.id}" aria-label="${esc(title)}"></button>
     <button class="dmain" data-go="${p.t}:${p.id}"><b class="en" data-al>${esc(title)}</b><span>${esc(String(sub).slice(0, 140))}${String(sub).length > 140 ? "…" : ""}</span></button>
+    ${(isM ? o.w : o.fx) ? `<div class="dfx"><b>${isM ? L.mWeak : L.fxT}</b><span>${esc(isM ? o.w : o.fx)}</span></div>` : ""}
     <button class="chip" data-share="${p.t}:${p.id}">${I("share")} ${L.share}</button></div>`;
 }
 
@@ -1195,8 +1300,8 @@ async function makeCard(t, id) {
   for (const ln of wrapText(x, title, maxW).slice(0, 2)) { x.fillText(ln, X0, y + 50); y += 72; }
   x.direction = rtl ? "rtl" : "ltr";
   const sub = t === "injury" ? (LANG === "ar" ? o.ar : "") : t === "nerve" ? (LANG === "ar" ? o.ar : "") : "";
-  if (sub) { x.fillStyle = "#9CCBCB"; x.font = `700 38px ${F}`; x.fillText(sub, X0, y + 30); y += 60; }
-  const blocks = t === "muscle" ? [[L.mRole, o.ar], [L.mWeak, o.w]] : t === "nerve" ? [[L.nDef, o.def], [L.nLes, o.lesions.map(l => l.sign).join(" · ")]] : [[L.iSigns, o.s.slice(0, 3).join(" · ")], [L.fxT, o.fx]];
+  if (sub) { x.fillStyle = "#E3F3F3"; x.font = `700 38px ${F}`; x.fillText(sub, X0, y + 30); y += 60; }
+  const blocks = t === "muscle" ? [[L.mRole, o.ar], [L.mWeak, o.w]] : t === "nerve" ? [[L.nDef, o.def], [L.nLes, o.lesions.map(l => l.sign).join(" · ")]] : [[L.fxT, o.fx], [L.iSigns, o.s.slice(0, 3).join(" · ")]];
   for (const [h, txt] of blocks) {
     if (y > H - 200) break;
     x.fillStyle = "#F2C14E"; x.font = `800 34px ${F}`; x.fillText(h, X0, y + 30); y += 48;
@@ -1207,7 +1312,7 @@ async function makeCard(t, id) {
   // footer
   x.fillStyle = "rgba(255,255,255,.12)"; x.fillRect(0, H - 130, W, 130);
   x.fillStyle = "#fff"; x.font = `800 34px ${F}`; x.fillText(L.title, X0, H - 75);
-  x.fillStyle = "#9CCBCB"; x.font = `400 26px ${F}`; x.direction = "ltr"; x.fillText("otindependent.github.io/tools/anatomy.html · @ot_ind", X0, H - 35);
+  x.fillStyle = "#D5ECEC"; x.font = `400 26px ${F}`; x.direction = "ltr"; x.fillText("otindependent.github.io/tools/anatomy.html · @ot_ind", X0, H - 35);
   return c;
 }
 async function shareItem(t, id) {
